@@ -34,8 +34,9 @@ header{padding:calc(10px + env(safe-area-inset-top)) 14px 0;max-width:560px;marg
 .logo{width:42px;height:42px;flex:none}
 .ttl{flex:1}
 .ttl small{display:block;font-size:13px;color:var(--sub);line-height:1.2}
-.ttl input{width:100%;border:0;background:transparent;font-size:20px;font-weight:900;padding:2px 0;border-bottom:2px dashed transparent;border-radius:0}
-.ttl input:focus{outline:0;border-bottom-color:var(--main)}
+.ttl small{margin:0 0 3px 2px}
+.ttl input{width:100%;height:46px;border:2.5px solid var(--line);background:var(--card);font-size:18px;font-weight:900;padding:0 12px;border-radius:14px}
+.ttl input:focus{outline:0;border-color:var(--main)}
 .ibtn{flex:none;height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--main);color:#fff;font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 3px 0 #e05673}
 .ibtn:active{transform:translateY(2px);box-shadow:0 1px 0 #e05673}
 .ibtn svg{width:18px;height:18px}
@@ -51,7 +52,7 @@ header{padding:calc(10px + env(safe-area-inset-top)) 14px 0;max-width:560px;marg
     <path d="M21.5 35q2.5 2 5 0" stroke="#4a2338" stroke-width="1.8" fill="none" stroke-linecap="round"/>
     <circle cx="14" cy="35" r="2.4" fill="#fff" opacity=".45"/><circle cx="34" cy="35" r="2.4" fill="#fff" opacity=".45"/>
   </svg>
-  <label class="ttl"><small>あつまるん</small><input id="title" maxlength="30" aria-label="集金のなまえ"></label>
+  <label class="ttl"><small>あつまるん</small><input id="title" maxlength="30" aria-label="集金のなまえ" placeholder="集金のなまえ（例：12月 会費）"></label>
   <button class="ibtn" id="shareBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>共有</button>
 </header>
 
@@ -123,7 +124,7 @@ header{padding:calc(10px + env(safe-area-inset-top)) 14px 0;max-width:560px;marg
 </section>
 
 <style>
-.panel{background:var(--card);border-radius:22px;padding:18px 16px;box-shadow:0 4px 0 var(--line);margin-top:4px}
+.panel{background:var(--card);border-radius:22px;padding:18px 16px;box-shadow:0 4px 0 var(--line);margin-top:14px}
 .panel h2{font-size:20px;font-weight:900;margin:0 0 4px}
 .panel p.h{color:var(--sub);font-size:14px;margin:0 0 12px}
 textarea{width:100%;min-height:180px;border-radius:16px;border:2.5px solid var(--line);background:var(--bg);padding:12px 14px;font-size:16px;resize:vertical}
@@ -207,8 +208,8 @@ const COLORS=['var(--c0)','var(--c1)','var(--c2)','var(--c3)'];
 const PRESETS=[
   {n:'会費だけ',s:[['会費',1000]]},
   {n:'会費＋行事',s:[['会費',1000],['行事',500]]},
-  {n:'大人・子ども',s:[['大人',3000],['子ども',1500]]},
-  {n:'大人・子ども・食事',s:[['大人',3000],['子ども',1500],['食事',1000]]},
+  {n:'大人・子ども',s:[['大人',1000],['子ども',500]]},
+  {n:'大人・子ども・食事',s:[['大人',1000],['子ども',500],['食事',1000]]},
   {n:'飲み会',s:[['一般',4000],['学生',2000],['二次会',2000]]}
 ];
 const $=s=>document.querySelector(s);
