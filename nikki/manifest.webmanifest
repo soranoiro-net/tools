@@ -1,7 +1,7 @@
 {
-  "name": "ひとこと日記",
-  "short_name": "ひとこと日記",
-  "description": "ひとこと・スタンプ・写真で、かんたんに記録できる日記",
+  "name": "ひとひら日記",
+  "short_name": "ひとひら日記",
+  "description": "ことば・スタンプ・写真で、かんたんに記録できる日記",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
