@@ -60,11 +60,13 @@ main{max-width:640px;margin:0 auto;padding:4px 14px calc(100px + env(safe-area-i
 .comp:focus-within{border-color:var(--acc)}
 .comp textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:17px;line-height:1.7;outline:none;min-height:84px;padding:0}
 .comp textarea::placeholder{color:var(--sub)}
-.stamps{display:flex;gap:0;flex-wrap:wrap;margin:6px 0 4px}
-.stamp{font-size:23px;width:40px;height:44px;border-radius:50%;border:2px solid transparent;background:transparent;line-height:1;padding:0;transition:transform .15s}
-.stamp.t{width:auto;min-width:44px;padding:0 12px;font-size:14px;font-weight:700;border-radius:22px;border:1.5px solid var(--line);margin:0 2px}
-.stamp[aria-pressed=true]{background:var(--soft);border-color:var(--acc);transform:scale(1.08)}
-.stamp.t[aria-pressed=true]{transform:none;color:var(--accd)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.tgb{min-height:38px;padding:0 13px;border-radius:19px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;font-weight:700;color:var(--sub);display:inline-flex;align-items:center;gap:5px;line-height:1.2}
+.tgb.e{font-size:19px;padding:0 9px}
+.tgb[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--accd)}
+.tgb.add,.tgb.new{border-style:dashed;border-color:var(--acc);color:var(--accd);background:var(--card)}
+.tgb small{font-weight:500;color:var(--sub);font-size:12px}
+.tgb.off{opacity:.5}
 .att{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 8px}
 .chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:14px;background:var(--soft);font-size:14px;color:var(--ink);text-decoration:none;line-height:1.5}
 .chip svg{width:15px;height:15px}
@@ -78,12 +80,13 @@ main{max-width:640px;margin:0 auto;padding:4px 14px calc(100px + env(safe-area-i
 .wx{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}
 .wx button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 2px;font-size:22px;display:flex;flex-direction:column;align-items:center;min-height:62px;line-height:1.3}
 .wx small{font-size:12px;color:var(--sub)}
-.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:10px}
-.tools>[data-t]{display:flex;align-items:center;gap:4px;height:44px;padding:0 12px;border-radius:22px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:center;border-top:1px dashed var(--line);padding-top:10px}
+.tools>[data-t],.tools>[data-pick]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;padding:4px 2px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-size:12px;color:var(--ink)}
 .tools>[data-t][aria-expanded=true]{border-color:var(--acc);color:var(--accd)}
+.tools .when,.tools .post{grid-column:1/-1}
 .when{height:44px;border:1px solid var(--line);border-radius:12px;padding:0 8px;background:var(--bg);font-size:16px}
-.post{margin-left:auto;height:46px;padding:0 24px;border:0;border-radius:23px;background:var(--acc);color:#fff;font-weight:700;font-size:16px;box-shadow:0 2px 0 var(--accd)}
-@media(max-width:380px){.tools>[data-t] span{display:none}.tools>[data-t]{padding:0 13px}}
+.post{width:100%;height:48px;padding:0 24px;border:0;border-radius:23px;background:var(--acc);color:#fff;font-weight:700;font-size:16px;box-shadow:0 2px 0 var(--accd)}
+
 </style>
 <section id="v-home" class="view">
  <div id="banner"></div>
@@ -102,7 +105,7 @@ main{max-width:640px;margin:0 auto;padding:4px 14px calc(100px + env(safe-area-i
 .ent+.ent{border-top:1px solid var(--sep)}
 .ent time{font-size:14px;color:var(--accd);font-weight:700;padding-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ent p{margin:0;overflow-wrap:anywhere}
-.st{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:6px}.se{font-size:22px;line-height:1.3}.sw{font-size:13px;font-weight:700;border:1.5px solid var(--acc);color:var(--accd);border-radius:12px;padding:0 9px;line-height:1.7}
+.st{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.tg{border:0;background:var(--soft);color:var(--accd);font-weight:700;font-size:13px;border-radius:13px;padding:3px 11px;min-height:30px;line-height:1.3}.tg.e{font-size:19px;background:transparent;padding:0 2px}.se{font-size:22px;line-height:1.3}.sw{font-size:13px;font-weight:700;border:1.5px solid var(--acc);color:var(--accd);border-radius:12px;padding:0 9px;line-height:1.7}
 .ph{display:grid;gap:4px;margin-top:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .ph.n1{grid-template-columns:minmax(0,1fr)}.ph.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--soft);display:block;cursor:zoom-in}
@@ -157,7 +160,7 @@ details.otd:not([open]){padding-bottom:12px}
 <section id="v-search" class="view" hidden>
  <h2 class="vt">さがす</h2>
  <div class="sbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="q" placeholder="ことばで探す（例：さくら 散歩）" enterkeyhint="search"></div>
- <div class="stamps" id="qstamps"></div>
+ <div class="tags" id="qtags"></div>
  <div id="results"></div>
 </section>
 
@@ -173,11 +176,9 @@ details.otd:not([open]){padding-bottom:12px}
 </style>
 <section id="v-set" class="view" hidden>
  <h2 class="vt">設定</h2>
- <div class="grp"><h3>スタンプ</h3>
-  <p class="note">入力欄のスタンプです。絵文字のほか「◎」「散歩」のような短い文字も使えます。×で外せます（これまでの記録はそのまま残ります）。</p>
-  <div class="stamps" id="stEdit"></div>
-  <div class="prow"><input class="field" id="stNew" maxlength="8" placeholder="追加する絵文字や文字"><button class="btn" id="stAdd">追加</button></div>
-  <button class="link" id="stReset">はじめの並びに戻す</button></div>
+ <div class="grp"><h3>タグ</h3>
+  <p class="note">文章の中に「#散歩」と書いても、タグになります。入力欄には、よく使うタグから順に並びます。下のタグを押すと、名前の変更・まとめる・入力欄に出さない・削除ができます。</p>
+  <div class="tags" id="tagAdmin"></div></div>
  <div class="grp"><h3>写真の大きさ</h3>
   <div class="row"><label for="pmax">長い辺のピクセル数</label>
   <select id="pmax" class="sel"><option value="800">800（軽め）</option><option value="1200">1200（標準）</option><option value="1600">1600</option><option value="2000">2000（きれい）</option></select></div>
@@ -214,6 +215,13 @@ details.otd:not([open]){padding-bottom:12px}
 .pane{background:var(--bg);width:100%;max-width:640px;border-radius:24px 24px 0 0;padding:18px 14px calc(16px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .sh-t{margin:0 6px 12px;font-weight:700}
+.tp{max-height:80vh;display:flex;flex-direction:column;gap:10px}
+.tp-h{display:flex;align-items:center;justify-content:space-between;gap:10px}.tp-h .sh-t{margin:0 6px}
+.tp-sel,.tp-list{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tp-list{overflow:auto;min-height:120px;align-content:flex-start;padding-bottom:6px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:3px}
+.seg button{flex:1;border:0;background:none;border-radius:18px;min-height:38px;font-size:14px;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:700}
 .ehd{margin:16px 6px 6px;font-weight:700;color:var(--accd)}
 .acts button{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--card);margin-bottom:8px;font-size:16px}
 .danger{color:#d0443a!important}
@@ -231,6 +239,7 @@ details.otd:not([open]){padding-bottom:12px}
 #toast.show{opacity:1}
 </style>
 <div id="sheet" class="sheet" hidden></div>
+<div id="tagsheet" class="sheet" style="z-index:25" hidden></div>
 <div id="lock" hidden></div>
 <div id="viewer" hidden><img alt="写真"></div>
 <div id="toast" role="status"></div>
@@ -247,15 +256,53 @@ const hm=t=>{const d=new Date(t);return `${d.getHours()}:${pad(d.getMinutes())}`
 const localDT=t=>{const d=new Date(t);return `${dkey(t)}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const norm=s=>String(s||'').normalize('NFKC').toLowerCase();
-const DEF_STAMPS=['😊','😆','🥰','😌','😐','😢','😠'];
-const getStamps=()=>{const v=LS.get('stamps',null);return Array.isArray(v)&&v.length?v:DEF_STAMPS};
-const isEmo=s=>/^[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u200D\u20E3\s]+$/u.test(s);
-const stampHTML=s=>isEmo(s)?`<span class="se">${esc(s)}</span>`:`<span class="sw">${esc(s)}</span>`;
-const stampBtn=(s,attr,on)=>`<button type="button" class="stamp${isEmo(s)?'':' t'}" ${attr}="${esc(s)}" aria-pressed="${on}">${esc(s)}</button>`;
+const DEF_TAGS=['😊','😆','🥰','😌','😐','😢','😠'];
+const starter=()=>{const v=LS.get('stamps',null);return Array.isArray(v)?v:DEF_TAGS};
+const isEmo=s=>/^[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}️‍⃣\s]+$/u.test(s);
+const tagN=s=>String(s||'').normalize('NFKC').replace(/^#+/,'').trim().replace(/\s+/g,'_').slice(0,20);
+const tkey=s=>tagN(s).toLowerCase();
+const TSTOP='\\s#＃、。，．,.!！?？「」『』（）()\\[\\]【】:：;；"\'“”';
+const TAGRE=new RegExp(`[#＃]([^${TSTOP}]+)`,'gu');
+const textTags=t=>[...String(t||'').matchAll(TAGRE)].map(m=>tagN(m[1])).filter(Boolean);
+const tagLabel=t=>isEmo(t)?t:'#'+t;
+const tagChip=t=>`<button type="button" class="tg${isEmo(t)?' e':''}" data-tag="${esc(t)}" aria-label="${esc(tagLabel(t))}でさがす">${esc(tagLabel(t))}</button>`;
+const tagBtn=(t,attr,on,extra='')=>`<button type="button" class="tgb${isEmo(t)?' e':''}" ${attr}="${esc(t)}" aria-pressed="${on}">${esc(tagLabel(t))}${extra}</button>`;
+function uniqTags(list){const seen=new Set(),out=[];for(const t of list){const n=tagN(t);if(!n)continue;const k=n.toLowerCase();if(!seen.has(k)){seen.add(k);out.push(n)}}return out}
+function tagStats(){const m=new Map();for(const e of entries)for(const t of e.tags||[]){const k=t.toLowerCase();const o=m.get(k)||{name:t,count:0,last:0};o.count++;if(e.at>o.last){o.last=e.at;o.name=t}m.set(k,o)}return m}
+const hiddenTags=()=>new Set(LS.get('hiddenTags',[]));
+function frequentTags(n=10){const st=tagStats(),hid=hiddenTags();const arr=[...st.values()].filter(o=>!hid.has(o.name.toLowerCase())).sort((a,b)=>b.count-a.count||b.last-a.last).map(o=>o.name);for(const t of starter()){if(arr.length>=n)break;const k=t.toLowerCase();if(!st.has(k)&&!hid.has(k))arr.push(t)}return arr.slice(0,n)}
+function allTags(){const st=tagStats();const arr=[...st.values()];for(const t of starter())if(!st.has(t.toLowerCase()))arr.push({name:t,count:0,last:0});return arr}
+function withSel(list,sel){const ks=new Set(list.map(t=>t.toLowerCase()));return [...[...sel.values()].filter(t=>!ks.has(t.toLowerCase())),...list]}
+
+/* ---- タグをえらぶ画面 ---- */
+function tagPicker(cur,onDone){
+ const sel=new Map(cur);let mode=LS.get('tagSort','freq'),q='';
+ const h=$('#tagsheet');h.hidden=false;
+ h.innerHTML=`<div class="pane tp"><div class="tp-h"><p class="sh-t">タグをえらぶ</p><button type="button" class="btn fill" data-tpd>決定</button></div><div class="tp-sel"></div><input class="field tq" type="search" placeholder="さがす・新しく作る" enterkeyhint="done" aria-label="タグをさがす・作る"><div class="seg">${[['freq','よく使う'],['recent','最近'],['abc','50音']].map(([k,l])=>`<button type="button" data-sort="${k}" aria-pressed="${k===mode}">${l}</button>`).join('')}</div><div class="tp-list"></div></div>`;
+ const inp=h.querySelector('.tq');
+ const draw=()=>{
+  h.querySelector('.tp-sel').innerHTML=sel.size?`<span class="hint">選択中</span>`+[...sel.values()].map(t=>tagBtn(t,'data-tp',true,' ×')).join(''):'<span class="hint">押して選ぶと、ここに並びます</span>';
+  let arr=allTags();const nq=norm(tagN(q));
+  if(nq)arr=arr.filter(o=>norm(o.name).includes(nq));
+  arr.sort(mode==='freq'?(a,b)=>b.count-a.count||b.last-a.last:mode==='recent'?(a,b)=>b.last-a.last||b.count-a.count:(a,b)=>a.name.localeCompare(b.name,'ja'));
+  const nt=tagN(q),exact=nt&&allTags().some(o=>o.name.toLowerCase()===nt.toLowerCase());
+  h.querySelector('.tp-list').innerHTML=(nt&&!exact?`<button type="button" class="tgb new" data-tpnew="${esc(nt)}">＋「${esc(tagLabel(nt))}」を作る</button>`:'')+(arr.map(o=>tagBtn(o.name,'data-tp',sel.has(o.name.toLowerCase()),o.count?`<small>${o.count}</small>`:'')).join('')||(nt?'':'<p class="hint">タグはまだありません。上の欄に入れて作れます</p>'));
+ };
+ const tog=t=>{const k=t.toLowerCase();sel.has(k)?sel.delete(k):sel.set(k,t);draw()};
+ const done=()=>{h.hidden=true;h.innerHTML='';onDone(sel)};
+ h.onclick=e=>{if(e.target===h)return done();
+  const b=e.target.closest('[data-tp]');if(b)return tog(b.dataset.tp);
+  const n=e.target.closest('[data-tpnew]');if(n){const t=n.dataset.tpnew;q='';inp.value='';sel.set(t.toLowerCase(),t);draw();return}
+  const so=e.target.closest('[data-sort]');if(so){mode=so.dataset.sort;LS.set('tagSort',mode);h.querySelectorAll('[data-sort]').forEach(x=>x.setAttribute('aria-pressed',x===so));draw();return}
+  if(e.target.closest('[data-tpd]'))done()};
+ inp.addEventListener('input',()=>{q=inp.value;draw()});
+ inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();const nt=tagN(q);if(nt){sel.set(nt.toLowerCase(),allTags().find(o=>o.name.toLowerCase()===nt.toLowerCase())?.name||nt);q='';inp.value='';draw()}}});
+ draw();
+}
 const WX=[['☀️','晴れ'],['🌤️','晴れ時々くもり'],['☁️','くもり'],['☔','雨'],['❄️','雪'],['🌫️','霧'],['⛈️','雷雨']];
 const wxText=w=>`${w.icon} ${w.label}${w.temp!=null?` ${w.temp}℃`:''}`;
 const PIN='<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
-const ICON={photo:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',wx:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',pl:PIN};
+const ICON={cam:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',img:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>',photo:'<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',wx:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',pl:PIN};
 const LS={get(k,d){try{const v=localStorage.getItem('hn_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hn_'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('hn_'+k)}catch(e){}}};
 
 /* ---- 保存（IndexedDB） ---- */
@@ -290,7 +337,7 @@ function entryHTML(e,q){
  if(e.weather)meta.push(`<span class="chip">${esc(wxText(e.weather))}</span>`);
  if(e.place){const n=q?hl(e.place.name,q):esc(e.place.name||'場所');meta.push(e.place.lat!=null?`<a class="chip" href="https://www.google.com/maps?q=${+e.place.lat},${+e.place.lon}" target="_blank" rel="noopener">${PIN}${n}</a>`:`<span class="chip">${PIN}${n}</span>`)}
  const ph=e.photos||[];
- return `<article class="ent" data-id="${esc(e.id)}"><time>${hm(e.at)}</time><div>${e.text?`<p>${hl(e.text,q)}</p>`:''}${ph.length?`<div class="ph n${Math.min(ph.length,3)}">${ph.map(p=>`<img data-pid="${esc(p)}" alt="写真">`).join('')}</div>`:''}${e.stamps?.length?`<div class="st">${e.stamps.map(stampHTML).join('')}</div>`:''}${meta.length?`<div class="meta">${meta.join('')}</div>`:''}</div><button class="more" aria-label="メニュー">⋯</button></article>`;
+ return `<article class="ent" data-id="${esc(e.id)}"><time>${hm(e.at)}</time><div>${e.text?`<p>${hl(e.text,q)}</p>`:''}${ph.length?`<div class="ph n${Math.min(ph.length,3)}">${ph.map(p=>`<img data-pid="${esc(p)}" alt="写真">`).join('')}</div>`:''}${e.tags?.length?`<div class="st">${e.tags.map(tagChip).join('')}</div>`:''}${meta.length?`<div class="meta">${meta.join('')}</div>`:''}</div><button class="more" aria-label="メニュー">⋯</button></article>`;
 }
 function groupByDay(list){const g=new Map();for(const e of [...list].sort((a,b)=>b.at-a.at)){const k=dkey(e.at);if(!g.has(k))g.set(k,[]);g.get(k).push(e)}for(const v of g.values())v.reverse();return g}
 const dayHTML=(k,list,q)=>`<section class="day"><h3>${dayLabel(k)}<button class="more dmore" data-day="${k}" aria-label="この日のメニュー">⋯</button></h3><div class="dbox">${list.map(e=>entryHTML(e,q)).join('')}</div></section>`;
@@ -318,15 +365,16 @@ const locate=()=>new Promise((res,rej)=>{if(!navigator.geolocation)return rej(ne
 function wmo(c){if(c===0)return WX[0];if(c<=2)return WX[1];if(c===3)return WX[2];if(c===45||c===48)return WX[5];if((c>=71&&c<=77)||c===85||c===86)return WX[4];if(c>=95)return WX[6];return WX[3]}
 
 function composer(host,entry,onSaved){
- const d={stamps:new Set(entry?.stamps||[]),weather:entry?.weather||null,place:entry?.place||null,photos:(entry?.photos||[]).map(pid=>({pid}))};
+ const d={tags:new Map((entry?.tags||[]).map(t=>[t.toLowerCase(),t])),weather:entry?.weather||null,place:entry?.place||null,photos:(entry?.photos||[]).map(pid=>({pid}))};
  const text=entry?entry.text:LS.get('draft','');
  host.innerHTML=`<div class="comp">
   <textarea rows="3" aria-label="ことば" placeholder="いつでも、なんどでも、ひとことでも">${esc(text)}</textarea>
   <div class="att" hidden></div>
-  <div class="stamps" role="group" aria-label="スタンプ">${getStamps().map(m=>stampBtn(m,'data-m',d.stamps.has(m))).join('')}</div>
+  <div class="tags" role="group" aria-label="タグ"></div>
   <div class="panel" hidden></div>
   <div class="tools">
-   <button type="button" data-t="photo" aria-expanded="false">${ICON.photo}<span>写真</span></button>
+   <button type="button" data-pick="fcam">${ICON.cam}<span>カメラ</span></button>
+   <button type="button" data-pick="flib">${ICON.img}<span>写真</span></button>
    <button type="button" data-t="wx" aria-expanded="false">${ICON.wx}<span>天気</span></button>
    <button type="button" data-t="pl" aria-expanded="false">${ICON.pl}<span>場所</span></button>
    ${entry?`<input type="datetime-local" class="when" aria-label="日時" value="${localDT(entry.at)}">`:''}
@@ -341,9 +389,7 @@ function composer(host,entry,onSaved){
  let open=null;
  const closePanel=()=>{open=null;panel.hidden=true;panel.innerHTML='';c.querySelectorAll('[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'))};
  function togglePanel(k){if(open===k){closePanel();return}closePanel();open=k;panel.hidden=false;c.querySelector(`[data-t=${k}]`).setAttribute('aria-expanded','true');
-  panel.innerHTML=k==='photo'
-   ?`<div class="prow"><button type="button" class="btn fill" data-pick="fcam">写真を撮る</button><button type="button" class="btn" data-pick="flib">アルバムから選ぶ</button></div>`
-   :k==='wx'
+  panel.innerHTML=k==='wx'
    ?`<div class="prow"><button type="button" class="btn fill getwx">今の天気を調べる</button><span class="hint">位置情報を使います</span></div><div class="wx">${WX.map(([i,l],n)=>`<button type="button" data-w="${n}">${i}<small>${l}</small></button>`).join('')}</div>`
    :`<div class="prow"><button type="button" class="btn fill getpl">今いる場所を入れる</button></div><div class="prow"><input class="field plname" placeholder="名前を入力（例：自宅、駅前のカフェ）" value="${esc(d.place?.name||'')}"><button type="button" class="btn setpl">入れる</button></div><div class="plh" hidden></div>`}
  function drawAtt(){
@@ -355,6 +401,9 @@ function composer(host,entry,onSaved){
   att.querySelectorAll('img[data-i]').forEach(async im=>{const p=d.photos[+im.dataset.i];im.src=p.url||await photoURL(p.pid)});
  }
  drawAtt();
+ const tagsEl=c.querySelector('.tags');
+ const drawTags=()=>{tagsEl.innerHTML=withSel(frequentTags(),d.tags).map(t=>tagBtn(t,'data-tg',d.tags.has(t.toLowerCase()))).join('')+'<button type="button" class="tgb add" data-tgadd>＋タグ</button>'};
+ drawTags();
  const recent=()=>{const seen=new Set(),out=[];for(const e of [...entries].sort((a,b)=>b.at-a.at)){const p=e.place;if(p?.name&&!seen.has(p.name)){seen.add(p.name);out.push(p)}if(out.length>=30)break}return out};
  let plList=[];
  const showHist=()=>{const box=panel.querySelector('.plh'),inp=panel.querySelector('.plname');if(!box)return;const q=norm(inp.value);
@@ -364,10 +413,11 @@ function composer(host,entry,onSaved){
  panel.addEventListener('input',e=>{if(e.target.matches('.plname'))showHist()});
  fis.forEach(fi=>fi.addEventListener('change',async()=>{const files=[...fi.files];fi.value='';if(!files.length)return;toast('写真を準備しています…');const max=+LS.get('photoMax',1200);for(const f of files){try{const blob=await shrink(f,max);d.photos.push({blob,url:URL.createObjectURL(blob)})}catch(e){toast('読み込めない写真がありました')}}drawAtt()}));
  c.addEventListener('click',async ev=>{
-  const s=ev.target.closest('.stamp');if(s){const m=s.dataset.m;d.stamps.has(m)?d.stamps.delete(m):d.stamps.add(m);s.setAttribute('aria-pressed',d.stamps.has(m));return}
+  const tb=ev.target.closest('[data-tg]');if(tb){const t=tb.dataset.tg,k=t.toLowerCase();d.tags.has(k)?d.tags.delete(k):d.tags.set(k,t);tb.setAttribute('aria-pressed',d.tags.has(k));return}
+  if(ev.target.closest('[data-tgadd]')){tagPicker(d.tags,sel=>{d.tags=sel;drawTags()});return}
   const rm=ev.target.closest('[data-rm]');if(rm){const k=rm.dataset.rm;if(k==='wx')d.weather=null;else if(k==='pl')d.place=null;else{const p=d.photos.splice(+k,1)[0];if(p?.url)URL.revokeObjectURL(p.url)}drawAtt();return}
   const t=ev.target.closest('[data-t]');if(t){togglePanel(t.dataset.t);return}
-  const pk=ev.target.closest('[data-pick]');if(pk){c.querySelector('.'+pk.dataset.pick).click();closePanel();return}
+  const pk=ev.target.closest('[data-pick]');if(pk){c.querySelector('.'+pk.dataset.pick).click();return}
   const w=ev.target.closest('[data-w]');if(w){const [i,l]=WX[+w.dataset.w];d.weather={icon:i,label:l,temp:null};closePanel();drawAtt();return}
   const gw=ev.target.closest('.getwx');if(gw){gw.disabled=true;gw.textContent='調べています…';
    try{const p=await locate();const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p.lat.toFixed(3)}&longitude=${p.lon.toFixed(3)}&current=temperature_2m,weather_code&timezone=auto`);const j=await r.json();const [i,l]=wmo(+j.current.weather_code);d.weather={icon:i,label:l,temp:Math.round(j.current.temperature_2m)};closePanel();drawAtt()}
@@ -381,14 +431,14 @@ function composer(host,entry,onSaved){
   if(ev.target.closest('.setpl')){const v=panel.querySelector('.plname').value.trim();if(v){d.place={...(d.place||{}),name:v};closePanel();drawAtt()}return}
   const pb=ev.target.closest('.post');if(pb){
    const txt=ta.value.trim();
-   if(!txt&&!d.stamps.size&&!d.photos.length&&!d.weather&&!d.place){toast('ことばか、スタンプを入れてください');ta.focus();return}
+   if(!txt&&!d.tags.size&&!d.photos.length&&!d.weather&&!d.place){toast('ことばか、タグを入れてください');ta.focus();return}
    if(!db){toast('この端末では保存できません');return}
    pb.disabled=true;
    try{
     const pids=[];for(const p of d.photos){if(p.pid)pids.push(p.pid);else{const id=uid();await put('photos',{id,blob:p.blob});pids.push(id)}}
     if(entry)for(const old of entry.photos||[])if(!pids.includes(old)){await del('photos',old);urlCache.delete(old)}
     const now=Date.now();let at=entry?entry.at:now;if(when?.value){const v=new Date(when.value).getTime();if(!isNaN(v))at=v}
-    const e={id:entry?.id||uid(),at,text:txt,stamps:[...d.stamps],weather:d.weather,place:d.place,photos:pids,created:entry?.created||now,updated:now};
+    const e={id:entry?.id||uid(),at,text:txt,tags:uniqTags([...d.tags.values(),...textTags(txt)]),weather:d.weather,place:d.place,photos:pids,created:entry?.created||now,updated:now};
     await put('entries',e);
     const i=entries.findIndex(x=>x.id===e.id);if(i>=0)entries[i]=e;else entries.push(e);
     if(!entry)LS.del('draft');persist();onSaved(e);
@@ -399,7 +449,7 @@ function composer(host,entry,onSaved){
 }
 
 /* ---- 画面 ---- */
-let view='home',homeDays=20,calY,calM,calSel=null;const qStamps=new Set();
+let view='home',homeDays=20,calY,calM,calSel=null;let qTags=new Map();
 function render(){({home:renderHome,cal:renderCal,search:renderSearch,set:renderSet})[view]()}
 const ORDER=['home','cal','search','set'];
 function setView(v,dir=0){view=v;document.querySelectorAll('.view').forEach(s=>{s.hidden=s.id!=='v-'+v;s.classList.remove('in-l','in-r');if(!s.hidden&&dir){void s.offsetWidth;s.classList.add(dir>0?'in-r':'in-l')}});document.querySelectorAll('.tabs button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));render();scrollTo(0,0)}
@@ -410,7 +460,7 @@ function renderHome(){
  $('#onthisday').innerHTML=pastSameDay(dkey(Date.now()),'今日',true);
  const g=groupByDay(entries),keys=[...g.keys()];
  $('#timeline').innerHTML=keys.length?keys.slice(0,homeDays).map(k=>dayHTML(k,g.get(k))).join('')+(keys.length>homeDays?'<button class="btn moreday" data-moreday>もっと前を見る</button>':'')
-  :`<div class="empty"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/></svg><p>まだ記録はありません。<br>上の欄に、ひとひらの言葉をどうぞ。<br>スタンプひとつだけでも記録できます。</p></div>`;
+  :`<div class="empty"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/></svg><p>まだ記録はありません。<br>上の欄に、ひとひらの言葉をどうぞ。<br>タグひとつだけでも記録できます。</p></div>`;
  hydrate($('#v-home'));
 }
 function renderCal(){
@@ -425,21 +475,47 @@ function renderCal(){
  else out.innerHTML='<p class="hint c">日付をタップすると、その日の記録と<br>過去の同じ日の記録が見られます</p>';
 }
 function renderSearch(){
- $('#qstamps').innerHTML=getStamps().map(m=>stampBtn(m,'data-qs',qStamps.has(m))).join('');
- const raw=$('#q').value.trim(),terms=norm(raw).split(/\s+/).filter(Boolean),out=$('#results');
- if(!terms.length&&!qStamps.size){out.innerHTML='<p class="hint c">ことばや気分スタンプで、<br>過去の記録を探せます</p>';return}
- const hit=entries.filter(e=>{if([...qStamps].some(s=>!(e.stamps||[]).includes(s)))return false;const hay=norm([e.text,e.place?.name,e.weather?.label].join(' '));return terms.every(t=>hay.includes(t))});
+ const st=tagStats();
+ $('#qtags').innerHTML=withSel(frequentTags(12),qTags).map(t=>tagBtn(t,'data-qt',qTags.has(t.toLowerCase()))).join('')+'<button type="button" class="tgb add" data-qtall>すべてのタグ</button>';
+ const raw=$('#q').value.trim(),out=$('#results');
+ const tt=new Map(qTags),words=[];
+ for(const t of raw.split(/\s+/).filter(Boolean)){if(/^[#＃]/.test(t)){const n=tagN(t);if(n)tt.set(n.toLowerCase(),st.get(n.toLowerCase())?.name||n)}else words.push(norm(t))}
+ if(!tt.size&&!words.length){out.innerHTML='<p class="hint c">ことばやタグで、<br>過去の記録を探せます。<br>「#散歩 雨」のように組み合わせることもできます</p>';return}
+ const hit=entries.filter(e=>{const ek=new Set((e.tags||[]).map(x=>x.toLowerCase()));for(const k of tt.keys())if(!ek.has(k))return false;const hay=norm([e.text,e.place?.name,e.weather?.label,...(e.tags||[])].join(' '));return words.every(w=>hay.includes(w))});
  const g=groupByDay(hit);
- out.innerHTML=`<p class="hint">${hit.length}件みつかりました</p>`+[...g.keys()].map(k=>dayHTML(k,g.get(k),raw)).join('');
+ out.innerHTML=`<p class="hint">${[...tt.values()].map(t=>esc(tagLabel(t))).join(' ')}${tt.size?'　':''}${hit.length}件みつかりました</p>`+[...g.keys()].map(k=>dayHTML(k,g.get(k),words.join(' '))).join('');
  hydrate(out);
 }
 let deferredPrompt=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function renderStampEdit(){$('#stEdit').innerHTML=getStamps().map((s,i)=>`<span class="sedit">${stampHTML(s)}<button type="button" class="x" data-sdel="${i}" aria-label="${esc(s)}を外す">×</button></span>`).join('')}
-function saveStamps(list){LS.set('stamps',list);renderStampEdit();mountHome()}
+function renderTagAdmin(){const hid=hiddenTags();const arr=allTags().sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'ja'));
+ $('#tagAdmin').innerHTML=arr.length?arr.map(o=>`<button type="button" class="tgb${isEmo(o.name)?' e':''}${hid.has(o.name.toLowerCase())?' off':''}" data-tadm="${esc(o.name)}">${esc(tagLabel(o.name))}<small>${o.count}</small></button>`).join(''):'<p class="hint">タグはまだありません</p>'}
+async function rewriteTag(oldName,newName){
+ const ok=oldName.toLowerCase(),rx=oldName.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const src=`[#＃]${rx}(?=$|[${TSTOP}])`;
+ for(const e of entries){const has=(e.tags||[]).some(t=>t.toLowerCase()===ok),tx=new RegExp(src,'iu').test(e.text||'');if(!has&&!tx)continue;
+  const tags=(e.tags||[]).filter(t=>t.toLowerCase()!==ok);if(newName)tags.push(newName);
+  e.tags=uniqTags(tags);if(e.text)e.text=e.text.replace(new RegExp(src,'giu'),newName?'#'+newName:oldName);await put('entries',e)}
+ const stl=starter();if(stl.some(t=>t.toLowerCase()===ok))LS.set('stamps',uniqTags(stl.map(t=>t.toLowerCase()===ok?newName:t).filter(Boolean)));
+ const hid=hiddenTags();if(hid.has(ok)){hid.delete(ok);if(newName)hid.add(newName.toLowerCase());LS.set('hiddenTags',[...hid])}
+}
+function tagAdmin(name){
+ const k=name.toLowerCase(),hid=hiddenTags().has(k),cnt=tagStats().get(k)?.count||0;
+ sheet(`<p class="sh-t">${esc(tagLabel(name))}<span class="hint">　${cnt}件の記録</span></p>
+  <div class="prow" style="margin:0 0 6px"><input class="field" id="trn" value="${esc(name)}" maxlength="20" aria-label="新しい名前"><button class="btn fill" data-x="rn">名前を変える</button></div>
+  <p class="hint" style="margin:0 6px 14px">すでにあるタグの名前にすると、2つのタグが1つにまとまります。文章の中の「#${esc(name)}」も書きかわります。</p>
+  <div class="acts"><button data-x="hide">${hid?'入力欄に出す':'入力欄に出さない'}</button><button data-x="del" class="danger">このタグを削除</button><button data-x="close">閉じる</button></div>`,async x=>{
+  if(x==='close')closeSheet();
+  if(x==='hide'){const h=hiddenTags();h.has(k)?h.delete(k):h.add(k);LS.set('hiddenTags',[...h]);closeSheet();toast(h.has(k)?'入力欄に出さないようにしました':'入力欄に出すようにしました');renderTagAdmin();mountHome()}
+  if(x==='rn'){const nn=tagN($('#trn').value);if(!nn){toast('名前を入れてください');return}if(nn===name){closeSheet();return}
+   const merge=allTags().some(o=>o.name.toLowerCase()===nn.toLowerCase()&&o.name.toLowerCase()!==k);
+   closeSheet();try{await rewriteTag(name,nn);toast(merge?`${tagLabel(nn)}にまとめました`:'名前を変えました')}catch(e){toast('変えられませんでした')}renderTagAdmin();mountHome()}
+  if(x==='del'){closeSheet();if(await ask(`${tagLabel(name)}を削除しますか？ ${cnt}件の記録からタグが外れます（文章の中の「#」も外れます）。記録そのものは消えません。`,'削除する')){try{await rewriteTag(name,null);toast('削除しました')}catch(e){toast('削除できませんでした')}renderTagAdmin();mountHome()}}
+ });
+}
 async function renderSet(){
- renderStampEdit();
+ renderTagAdmin();
  $('#pmax').value=String(LS.get('photoMax',1200));
  const lb=LS.get('lastBackup',0);
  $('#bkinfo').textContent=`記録 ${entries.length}件・最後のバックアップ：${lb?dayLabel(dkey(lb)):'まだありません'}`;
@@ -455,7 +531,7 @@ async function renderSet(){
 }
 
 /* ---- メニュー（共有・編集・削除） ---- */
-function entryLines(e){const l=[];if(e.text)l.push(e.text);if(e.stamps?.length)l.push(e.stamps.join(' '));const m=[];if(e.weather)m.push(wxText(e.weather));if(e.place)m.push('📍'+(e.place.name||''));if(m.length)l.push(m.join('　'));return l}
+function entryLines(e){const l=[];if(e.text)l.push(e.text);if(e.tags?.length)l.push(e.tags.map(tagLabel).join(' '));const m=[];if(e.weather)m.push(wxText(e.weather));if(e.place)m.push('📍'+(e.place.name||''));if(m.length)l.push(m.join('　'));return l}
 async function photoFiles(list){const files=[];for(const e of list)for(const pid of e.photos||[]){try{const p=await get('photos',pid);if(p)files.push(new File([p.blob],`photo_${files.length+1}.jpg`,{type:'image/jpeg'}))}catch(x){}}return files}
 async function shareData(e){return {text:[`${dayLabel(dkey(e.at))} ${hm(e.at)}`,...entryLines(e)].join('\n'),files:await photoFiles([e])}}
 async function dayShareData(k,list){return {text:[dayLabel(k),...list.map(e=>[`― ${hm(e.at)}`,...entryLines(e)].join('\n'))].join('\n\n'),files:await photoFiles(list)}}
@@ -505,12 +581,13 @@ async function exportData(mode){
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
  LS.set('lastBackup',Date.now());toast('バックアップを書き出しました');renderSet();
 }
+async function migrate(){for(const e of entries)if(Array.isArray(e.stamps)&&!e.tags){e.tags=uniqTags(e.stamps);delete e.stamps;try{await put('entries',e)}catch(x){}}}
 async function importData(file){
  try{const j=JSON.parse(await file.text());if(!['hitohira-nikki','hitokoto-nikki'].includes(j.app)||!Array.isArray(j.entries))throw new Error('format');
   if(!await ask(`${j.entries.length}件の記録を読み込みます。同じ記録は上書きされ、それ以外の記録はそのまま残ります。`,'読み込む',false))return;
   for(const p of j.photos||[]){const b=await (await fetch(p.data)).blob();await put('photos',{id:p.id,blob:b})}
   for(const e of j.entries)if(e&&e.id&&e.at)await put('entries',e);
-  entries=await getAll('entries');toast(`${j.entries.length}件を読み込みました`);render();
+  entries=await getAll('entries');await migrate();toast(`${j.entries.length}件を読み込みました`);render();
  }catch(e){toast('バックアップファイルを読み込めませんでした')}
 }
 
@@ -558,8 +635,10 @@ document.addEventListener('click',e=>{
  const go=e.target.closest('[data-go]');if(go){setView(go.dataset.go);return}
  const tab=e.target.closest('.tabs button');if(tab){setView(tab.dataset.v);return}
  const ck=e.target.closest('[data-k]');if(ck){calSel=ck.dataset.k===calSel?null:ck.dataset.k;renderCal();return}
- const sd=e.target.closest('[data-sdel]');if(sd){const l=[...getStamps()];if(l.length<=1){toast('1つは残してください');return}l.splice(+sd.dataset.sdel,1);saveStamps(l);return}
- const qs=e.target.closest('[data-qs]');if(qs){const s=qs.dataset.qs;qStamps.has(s)?qStamps.delete(s):qStamps.add(s);renderSearch()}
+ const tgc=e.target.closest('.tg[data-tag]');if(tgc){const t=tgc.dataset.tag;qTags=new Map([[t.toLowerCase(),t]]);$('#q').value='';setView('search');return}
+ const qt=e.target.closest('[data-qt]');if(qt){const t=qt.dataset.qt,k=t.toLowerCase();qTags.has(k)?qTags.delete(k):qTags.set(k,t);renderSearch();return}
+ if(e.target.closest('[data-qtall]')){tagPicker(qTags,sel=>{qTags=sel;renderSearch()});return}
+ const ta=e.target.closest('[data-tadm]');if(ta){tagAdmin(ta.dataset.tadm);return}
 });
 $('#mlabel').onclick=()=>{let py=calY;const has=new Set(entries.map(e=>{const d=new Date(e.at);return d.getFullYear()+'-'+d.getMonth()}));
  const draw=()=>{$('#pyY').textContent=py+'年';document.querySelectorAll('.mgrid button').forEach(b=>{const m=+b.dataset.x.slice(1);b.classList.toggle('has',has.has(py+'-'+m));b.classList.toggle('cur',py===calY&&m===calM)})};
@@ -568,13 +647,10 @@ $('#mlabel').onclick=()=>{let py=calY;const has=new Set(entries.map(e=>{const d=
   if(x==='now'){const n=new Date();calY=n.getFullYear();calM=n.getMonth()}else{calY=py;calM=+x.slice(1)}
   closeSheet();renderCal()});draw()};
 let tx0=0,ty0=0,tt0=0,swOK=false;
-document.addEventListener('touchstart',e=>{const t=e.touches[0];swOK=e.touches.length===1&&$('#sheet').hidden&&$('#lock').hidden&&$('#viewer').hidden&&!e.target.closest('textarea,input,select,.panel,.tabs')&&t.clientX>24&&t.clientX<innerWidth-24;tx0=t.clientX;ty0=t.clientY;tt0=Date.now()},{passive:true});
+document.addEventListener('touchstart',e=>{const t=e.touches[0];swOK=e.touches.length===1&&$('#sheet').hidden&&$('#tagsheet').hidden&&$('#lock').hidden&&$('#viewer').hidden&&!e.target.closest('textarea,input,select,.panel,.tabs')&&t.clientX>24&&t.clientX<innerWidth-24;tx0=t.clientX;ty0=t.clientY;tt0=Date.now()},{passive:true});
 document.addEventListener('touchend',e=>{if(!swOK)return;swOK=false;const t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;
  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-tt0>800)return;
  const i=ORDER.indexOf(view)+(dx<0?1:-1);if(i>=0&&i<ORDER.length)setView(ORDER[i],dx<0?1:-1)},{passive:true});
-$('#stAdd').onclick=()=>{const v=$('#stNew').value.trim();if(!v)return;const l=[...getStamps()];if(l.includes(v)){toast('すでにあります');return}if(l.length>=16){toast('スタンプは16個までです');return}l.push(v);$('#stNew').value='';saveStamps(l);toast('追加しました')};
-$('#stNew').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('#stAdd').click()}});
-$('#stReset').onclick=async()=>{if(await ask('スタンプをはじめの並びに戻しますか？','戻す',false)){LS.del('stamps');renderStampEdit();mountHome()}};
 $('#prevM').onclick=()=>{calM--;if(calM<0){calM=11;calY--}renderCal()};
 $('#nextM').onclick=()=>{calM++;if(calM>11){calM=0;calY++}renderCal()};
 let qT;$('#q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(renderSearch,150)});
@@ -599,7 +675,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#viewer').hi
  const n=new Date();calY=n.getFullYear();calM=n.getMonth();
  $('#today').textContent=dayLabel(dkey(Date.now())).replace(/^\d+年/,'');
  const locked=!!LS.get('lock',null);if(locked)showLock();
- try{db=await openDB();entries=await getAll('entries')}catch(e){toast('この端末のブラウザでは保存が使えません')}
+ try{db=await openDB();entries=await getAll('entries');await migrate()}catch(e){toast('この端末のブラウザでは保存が使えません')}
  const ta=composer($('#composer'),null,()=>{mountHome();toast('つづりました');renderHome()});
  renderHome();
  if(!locked)try{ta.focus({preventScroll:true})}catch(e){}
