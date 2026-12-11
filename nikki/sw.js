@@ -1,5 +1,5 @@
 // ひとひら日記 Service Worker（更新したら CACHE の番号を上げる）
-const CACHE = 'hitohira-v6';
+const CACHE = 'hitohira-v7';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
