@@ -22,13 +22,16 @@
    LAYOUT: 1列、上に入力、下に記録。下にタブ */
 :root{color-scheme:light;--bg:#f2e7d8;--card:#fffefb;--ink:#3b3330;--sub:#7d7068;--line:#e3d4c0;--acc:#e8735a;--accd:#c4523b;--soft:#fdebdd;--hi:#ffe9a8;--sep:#f3ebe1;--onacc:#fff;--bar:var(--bg);--deco:none;--font:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",system-ui,sans-serif;--paper:#fffdf6;--rule:#cfdbe6;--pink:#f0b9b0;--pink2:#3b3330}
 @media(prefers-color-scheme:dark){html[data-th=auto]{color-scheme:dark;--bg:#141110;--card:#2d2722;--ink:#f2ebe3;--sub:#b8aca1;--line:#4a4038;--acc:#ef7f65;--accd:#ffa08a;--soft:#3b2b23;--hi:#6b5420;--sep:#36302a;--paper:#2a2622;--rule:#433c35;--pink:#6b3d36}}
-html[data-th=mono]{--bg:#f3f3f1;--card:#ffffff;--ink:#141414;--sub:#6e6e6b;--line:#dcdcd8;--acc:#141414;--accd:#141414;--soft:#ebebe8;--hi:#ecebe4;--sep:#ececea;--onacc:#fff;--bar:#f3f3f1eb;--font:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;--deco:linear-gradient(#0000000a 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,#0000000a 1px,transparent 1px) 0 0/32px 100%;--paper:#fff;--rule:#e2e2de;--pink:#141414}
-html[data-th=mono] .comp,html[data-th=mono] .dbox,html[data-th=mono] .grp,html[data-th=mono] .cg,html[data-th=mono] .otdbtn,html[data-th=mono] .banner{border-radius:4px;box-shadow:none}
-html[data-th=mono] .post,html[data-th=mono] .btn,html[data-th=mono] .tgb,html[data-th=mono] .chip,html[data-th=mono] .tg,html[data-th=mono] .tabs button,html[data-th=mono] .seg,html[data-th=mono] .seg button,html[data-th=mono] #today{border-radius:3px;box-shadow:none}
-html[data-th=mono] .top h1{letter-spacing:.12em;font-weight:700}html[data-th=mono] .top h1 b{color:var(--ink);font-weight:500}
-html[data-th=mono] .day h3::before{width:14px;height:2px;border-radius:0}
-html[data-th=mono] #today{background:var(--ink);color:#fff}
-html[data-th=mono] .tabs button[aria-current=page]{background:var(--ink);color:#fff}
+html[data-th=city]{--bg:#e7e8ea;--card:#ffffff;--ink:#16181c;--sub:#626770;--line:#d2d5da;--acc:#ffc400;--accd:#16181c;--soft:#f0f1f3;--hi:#fff1bf;--sep:#ebedf0;--onacc:#16181c;--bar:#e7e8eaeb;--font:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;--deco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 220' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='%23d3d6db'%3E%3Crect x='-10' y='56' width='42' height='164'/%3E%3Crect x='37' y='43' width='27' height='177'/%3E%3Crect x='66' y='35' width='29' height='185'/%3E%3Crect x='79' y='21' width='2' height='14'/%3E%3Crect x='98' y='39' width='56' height='181'/%3E%3Crect x='125' y='25' width='2' height='14'/%3E%3Crect x='159' y='77' width='32' height='143'/%3E%3Crect x='174' y='63' width='2' height='14'/%3E%3Crect x='193' y='115' width='52' height='105'/%3E%3Crect x='218' y='101' width='2' height='14'/%3E%3Crect x='249' y='53' width='36' height='167'/%3E%3Crect x='287' y='134' width='54' height='86'/%3E%3Crect x='313' y='120' width='2' height='14'/%3E%3Crect x='342' y='51' width='39' height='169'/%3E%3Crect x='360' y='37' width='2' height='14'/%3E%3Crect x='383' y='113' width='36' height='107'/%3E%3Crect x='421' y='38' width='60' height='182'/%3E%3Crect x='483' y='30' width='37' height='190'/%3E%3Crect x='522' y='112' width='50' height='108'/%3E%3Crect x='546' y='98' width='2' height='14'/%3E%3Crect x='576' y='31' width='36' height='189'/%3E%3Crect x='593' y='17' width='2' height='14'/%3E%3C/g%3E%3Cg fill='%23a9aeb7'%3E%3Crect x='-10' y='142' width='32' height='78'/%3E%3Crect x='23' y='175' width='36' height='45'/%3E%3Crect x='63' y='105' width='25' height='115'/%3E%3Crect x='90' y='174' width='45' height='46'/%3E%3Crect x='111' y='160' width='2' height='14'/%3E%3Crect x='137' y='87' width='26' height='133'/%3E%3Crect x='168' y='158' width='52' height='62'/%3E%3Crect x='222' y='179' width='40' height='41'/%3E%3Crect x='264' y='92' width='49' height='128'/%3E%3Crect x='316' y='143' width='25' height='77'/%3E%3Crect x='343' y='169' width='41' height='51'/%3E%3Crect x='388' y='160' width='34' height='60'/%3E%3Crect x='425' y='80' width='23' height='140'/%3E%3Crect x='435' y='66' width='2' height='14'/%3E%3Crect x='449' y='136' width='36' height='84'/%3E%3Crect x='487' y='143' width='50' height='77'/%3E%3Crect x='538' y='163' width='44' height='57'/%3E%3Crect x='583' y='93' width='32' height='127'/%3E%3C/g%3E%3Cg fill='%23ffc400' opacity='.75'%3E%3Crect x='-5' y='162' width='4' height='5'/%3E%3Crect x='46' y='183' width='4' height='5'/%3E%3Crect x='68' y='125' width='4' height='5'/%3E%3Crect x='68' y='137' width='4' height='5'/%3E%3Crect x='68' y='197' width='4' height='5'/%3E%3Crect x='77' y='197' width='4' height='5'/%3E%3Crect x='113' y='182' width='4' height='5'/%3E%3Crect x='122' y='194' width='4' height='5'/%3E%3Crect x='142' y='95' width='4' height='5'/%3E%3Crect x='151' y='119' width='4' height='5'/%3E%3Crect x='151' y='131' width='4' height='5'/%3E%3Crect x='142' y='203' width='4' height='5'/%3E%3Crect x='191' y='166' width='4' height='5'/%3E%3Crect x='287' y='100' width='4' height='5'/%3E%3Crect x='296' y='112' width='4' height='5'/%3E%3Crect x='278' y='172' width='4' height='5'/%3E%3Crect x='296' y='184' width='4' height='5'/%3E%3Crect x='321' y='199' width='4' height='5'/%3E%3Crect x='357' y='177' width='4' height='5'/%3E%3Crect x='366' y='177' width='4' height='5'/%3E%3Crect x='357' y='189' width='4' height='5'/%3E%3Crect x='393' y='204' width='4' height='5'/%3E%3Crect x='439' y='112' width='4' height='5'/%3E%3Crect x='430' y='184' width='4' height='5'/%3E%3Crect x='439' y='184' width='4' height='5'/%3E%3Crect x='472' y='144' width='4' height='5'/%3E%3Crect x='472' y='168' width='4' height='5'/%3E%3Crect x='510' y='151' width='4' height='5'/%3E%3Crect x='492' y='187' width='4' height='5'/%3E%3Crect x='519' y='187' width='4' height='5'/%3E%3Crect x='528' y='187' width='4' height='5'/%3E%3Crect x='519' y='199' width='4' height='5'/%3E%3Crect x='501' y='211' width='4' height='5'/%3E%3Crect x='510' y='211' width='4' height='5'/%3E%3Crect x='552' y='183' width='4' height='5'/%3E%3Crect x='543' y='207' width='4' height='5'/%3E%3Crect x='570' y='207' width='4' height='5'/%3E%3Crect x='588' y='113' width='4' height='5'/%3E%3Crect x='606' y='113' width='4' height='5'/%3E%3Crect x='597' y='161' width='4' height='5'/%3E%3Crect x='606' y='185' width='4' height='5'/%3E%3Crect x='597' y='197' width='4' height='5'/%3E%3Crect x='606' y='197' width='4' height='5'/%3E%3C/g%3E%3C/svg%3E") bottom/100% 34vh no-repeat,linear-gradient(#f1f2f4,#e3e5e8 60%,#d9dce0);--paper:#fff;--rule:#dfe2e6;--pink:#16181c}
+html[data-th=city] .comp,html[data-th=city] .dbox,html[data-th=city] .grp,html[data-th=city] .cg,html[data-th=city] .otdbtn,html[data-th=city] .banner{border-radius:4px;box-shadow:none}
+html[data-th=city] .post,html[data-th=city] .btn,html[data-th=city] .tgb,html[data-th=city] .chip,html[data-th=city] .tg,html[data-th=city] .tabs button,html[data-th=city] .seg,html[data-th=city] .seg button,html[data-th=city] #today{border-radius:3px;box-shadow:none}
+html[data-th=city] .top h1{letter-spacing:.12em;font-weight:700}html[data-th=city] .top h1 b{color:var(--ink);font-weight:500;box-shadow:inset 0 -.32em 0 #ffc400}
+html[data-th=city] #today{background:var(--ink);color:#ffc400}
+html[data-th=city] .day h3::before{background:#ffc400;width:10px;height:22px}
+html[data-th=city] .tg,html[data-th=city] .tgb[aria-pressed=true]{background:#16181c;color:#fff;border-color:#16181c}
+html[data-th=city] .comp:focus-within{border-color:#16181c}
+html[data-th=city] .ent time{color:#16181c}
+html[data-th=city] .tabs button[aria-current=page]{background:var(--ink);color:#ffc400}
 html[data-th=star]::before,html[data-th=star]::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;animation:tw 3.4s ease-in-out infinite alternate}
 html[data-th=star]::before{background:radial-gradient(1px 1px at 225px 151px,#ffffffcc,transparent),radial-gradient(1px 1px at 119px 163px,#ffffffaa,transparent),radial-gradient(0.8px 0.8px at 2px 169px,#ffffffaa,transparent),radial-gradient(0.8px 0.8px at 142px 104px,#ffffffcc,transparent),radial-gradient(1px 1px at 130px 80px,#ffffffcc,transparent),radial-gradient(0.8px 0.8px at 147px 7px,#ffffffcc,transparent),radial-gradient(0.8px 0.8px at 55px 102px,#ffffffaa,transparent),radial-gradient(0.8px 0.8px at 197px 17px,#ffffffcc,transparent),radial-gradient(1px 1px at 0px 54px,#ffffff88,transparent),radial-gradient(1.2px 1.2px at 240px 96px,#ffffffaa,transparent),radial-gradient(1px 1px at 37px 144px,#ffffffcc,transparent),radial-gradient(0.8px 0.8px at 138px 86px,#ffffffaa,transparent),radial-gradient(1.2px 1.2px at 170px 3px,#ffffff88,transparent),radial-gradient(0.8px 0.8px at 68px 63px,#ffffff88,transparent),radial-gradient(1.2px 1.2px at 30px 119px,#ffffff88,transparent),radial-gradient(1.2px 1.2px at 286px 48px,#ffffffcc,transparent),radial-gradient(1px 1px at 97px 187px,#ffffffaa,transparent),radial-gradient(1.2px 1.2px at 196px 29px,#ffffffaa,transparent),radial-gradient(1px 1px at 108px 0px,#ffffffcc,transparent),radial-gradient(0.8px 0.8px at 155px 226px,#ffffff88,transparent),radial-gradient(0.8px 0.8px at 95px 100px,#ffffff88,transparent),radial-gradient(1.2px 1.2px at 74px 54px,#ffffffaa,transparent),radial-gradient(1px 1px at 4px 197px,#ffffffaa,transparent),radial-gradient(0.8px 0.8px at 197px 18px,#ffffff88,transparent),radial-gradient(1px 1px at 106px 149px,#ffffff88,transparent),radial-gradient(1.2px 1.2px at 188px 95px,#ffffff88,transparent) 0 0/300px 240px;animation-duration:5s}
 html[data-th=star]::after{background:radial-gradient(3px 3px at 92px 222px,#fff6d6 40%,transparent),radial-gradient(14px 14px at 92px 222px,#ffffff50,transparent),radial-gradient(3px 3px at 222px 333px,#fff 40%,transparent),radial-gradient(14px 14px at 222px 333px,#ffffff50,transparent),radial-gradient(3px 3px at 253px 118px,#fff 40%,transparent),radial-gradient(14px 14px at 253px 118px,#ffffff50,transparent),radial-gradient(3px 3px at 270px 101px,#fff6d6 40%,transparent),radial-gradient(14px 14px at 270px 101px,#ffffff50,transparent),radial-gradient(3px 3px at 278px 128px,#fff 40%,transparent),radial-gradient(14px 14px at 278px 128px,#ffffff50,transparent),radial-gradient(3px 3px at 15px 197px,#fff6d6 40%,transparent),radial-gradient(14px 14px at 15px 197px,#ffffff50,transparent),radial-gradient(3px 3px at 227px 43px,#fff 40%,transparent),radial-gradient(14px 14px at 227px 43px,#ffffff50,transparent),radial-gradient(3px 3px at 392px 126px,#fff 40%,transparent),radial-gradient(14px 14px at 392px 126px,#ffffff50,transparent),radial-gradient(3px 3px at 363px 29px,#fff 40%,transparent),radial-gradient(14px 14px at 363px 29px,#ffffff50,transparent),radial-gradient(3px 3px at 386px 216px,#fff6d6 40%,transparent),radial-gradient(14px 14px at 386px 216px,#ffffff50,transparent),radial-gradient(3px 3px at 234px 25px,#fff 40%,transparent),radial-gradient(14px 14px at 234px 25px,#ffffff50,transparent),radial-gradient(3px 3px at 284px 262px,#fff6d6 40%,transparent),radial-gradient(14px 14px at 284px 262px,#ffffff50,transparent),radial-gradient(3px 3px at 67px 340px,#fff 40%,transparent),radial-gradient(14px 14px at 67px 340px,#ffffff50,transparent),radial-gradient(3px 3px at 19px 87px,#fff6d6 40%,transparent),radial-gradient(14px 14px at 19px 87px,#ffffff50,transparent) 0 0/420px 360px,radial-gradient(2.6px 2.6px at 426px 53px,#fff 40%,transparent),radial-gradient(12px 12px at 426px 53px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 422px 18px,#e6edff 40%,transparent),radial-gradient(12px 12px at 422px 18px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 90px 290px,#fff3c4 40%,transparent),radial-gradient(12px 12px at 90px 290px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 183px 213px,#e6edff 40%,transparent),radial-gradient(12px 12px at 183px 213px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 85px 103px,#fff3c4 40%,transparent),radial-gradient(12px 12px at 85px 103px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 27px 248px,#fff 40%,transparent),radial-gradient(12px 12px at 27px 248px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 46px 109px,#fff 40%,transparent),radial-gradient(12px 12px at 46px 109px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 352px 344px,#fff3c4 40%,transparent),radial-gradient(12px 12px at 352px 344px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 381px 44px,#fff 40%,transparent),radial-gradient(12px 12px at 381px 44px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 294px 251px,#fff3c4 40%,transparent),radial-gradient(12px 12px at 294px 251px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 431px 206px,#fff 40%,transparent),radial-gradient(12px 12px at 431px 206px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 182px 82px,#fff3c4 40%,transparent),radial-gradient(12px 12px at 182px 82px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 217px 157px,#e6edff 40%,transparent),radial-gradient(12px 12px at 217px 157px,#ffffff50,transparent),radial-gradient(2.6px 2.6px at 239px 264px,#e6edff 40%,transparent),radial-gradient(12px 12px at 239px 264px,#ffffff50,transparent) 60px 40px/480px 400px;animation-delay:-1.7s}
@@ -78,6 +81,7 @@ main{max-width:640px;margin:0 auto;padding:4px 14px calc(100px + env(safe-area-i
 .comp textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:17px;line-height:1.7;outline:none;min-height:150px;padding:0}
 .comp textarea::placeholder{color:var(--sub)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.trow1{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px 0 10px;min-height:38px}.trow1::-webkit-scrollbar{display:none}.trow1 .tgb{flex:none}.trow1:empty{display:none}
 .tgb{min-height:38px;padding:0 13px;border-radius:19px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;font-weight:700;color:var(--sub);display:inline-flex;align-items:center;gap:5px;line-height:1.2}
 .tgb.e{font-size:19px;padding:0 9px}
 .tgb[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--accd)}
@@ -289,8 +293,10 @@ details.otd:not([open]){padding-bottom:12px}
 .pg-date .wx{margin-left:auto;font-size:15px;color:var(--sub)}
 .pg-body{--lh:2.15em;font-size:18px;line-height:var(--lh);background:linear-gradient(transparent calc(var(--lh) - 1px),var(--rule) 0) 0 0/100% var(--lh);min-height:calc(var(--lh)*10);padding-bottom:var(--lh)}
 .pg-body p{margin:0 0 var(--lh);overflow-wrap:anywhere}
-.pph{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 var(--lh)}
-.pph img{height:calc(var(--lh)*3);max-width:100%;object-fit:cover;background:#fff;padding:5px;box-shadow:0 2px 6px #0002;transform:rotate(-1.2deg);cursor:zoom-in}
+.pg-body p.wp{margin-bottom:.35em}
+.pph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin:0 0 var(--lh);padding:4px 2px}
+.pph.one{grid-template-columns:minmax(0,62%)}
+.pph img{width:100%;aspect-ratio:4/3;display:block;object-fit:cover;background:#fff;padding:5px;box-shadow:0 2px 6px #0002;transform:rotate(-1.2deg);cursor:zoom-in}
 .pph img:nth-child(even){transform:rotate(1.5deg)}
 .pg-foot{font-size:15px;color:var(--sub);text-align:right;line-height:1.9}
 .pg-nav{display:flex;justify-content:space-between;gap:10px;width:100%;max-width:560px;margin-top:10px}
@@ -314,7 +320,7 @@ const hm=t=>{const d=new Date(t);return `${d.getHours()}:${pad(d.getMinutes())}`
 const localDT=t=>{const d=new Date(t);return `${dkey(t)}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const norm=s=>String(s||'').normalize('NFKC').toLowerCase();
-const DEF_TAGS=['散歩','買物','畑','読書','やりたい事','俳句','😊','😆','🥰','😌','😐','😢','😠'];
+const DEF_TAGS=['散歩','朝食','畑','読書','やりたい事','俳句','😊','😆','🥰','😌','😐','😢','😠'];
 const starter=()=>{const v=LS.get('starterTags',null);return Array.isArray(v)?v:DEF_TAGS};
 const isEmo=s=>/^[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}️‍⃣\s]+$/u.test(s);
 const tagN=s=>String(s||'').normalize('NFKC').replace(/^#+/,'').trim().replace(/\s+/g,'_').slice(0,20);
@@ -329,6 +335,8 @@ function uniqTags(list){const seen=new Set(),out=[];for(const t of list){const n
 function tagStats(){const m=new Map();for(const e of entries)for(const t of e.tags||[]){const k=t.toLowerCase();const o=m.get(k)||{name:t,count:0,last:0};o.count++;if(e.at>o.last){o.last=e.at;o.name=t}m.set(k,o)}return m}
 const hiddenTags=()=>new Set(LS.get('hiddenTags',[]));
 function frequentTags(n=10){const st=tagStats(),hid=hiddenTags();const arr=[...st.values()].filter(o=>!hid.has(o.name.toLowerCase())).sort((a,b)=>b.count-a.count||b.last-a.last).map(o=>o.name);for(const t of starter()){if(arr.length>=n)break;const k=t.toLowerCase();if(!st.has(k)&&!hid.has(k))arr.push(t)}return arr.slice(0,n)}
+const sIdx=t=>{const i=starter().findIndex(x=>x.toLowerCase()===String(t).toLowerCase());return i<0?999:i};
+const tagCmp=(a,b)=>b.count-a.count||sIdx(a.name)-sIdx(b.name)||(isEmo(a.name)-isEmo(b.name))||a.name.localeCompare(b.name,'ja');
 function allTags(){const st=tagStats();const arr=[...st.values()];for(const t of starter())if(!st.has(t.toLowerCase()))arr.push({name:t,count:0,last:0});return arr}
 function withSel(list,sel){const ks=new Set(list.map(t=>t.toLowerCase()));return [...[...sel.values()].filter(t=>!ks.has(t.toLowerCase())),...list]}
 
@@ -342,7 +350,7 @@ function tagPicker(cur,onDone){
   h.querySelector('.tp-sel').innerHTML=sel.size?`<span class="hint">選択中</span>`+[...sel.values()].map(t=>tagBtn(t,'data-tp',true,' ×')).join(''):'<span class="hint">押して選ぶと、ここに並びます</span>';
   const hid=hiddenTags();let arr=allTags();const nq=norm(tagN(q));
   arr=nq?arr.filter(o=>norm(o.name).includes(nq)):arr.filter(o=>!hid.has(o.name.toLowerCase())||sel.has(o.name.toLowerCase()));
-  arr.sort(mode==='freq'?(a,b)=>b.count-a.count||b.last-a.last:mode==='recent'?(a,b)=>b.last-a.last||b.count-a.count:(a,b)=>a.name.localeCompare(b.name,'ja'));
+  arr.sort(mode==='freq'?(a,b)=>b.count-a.count||b.last-a.last||sIdx(a.name)-sIdx(b.name):mode==='recent'?(a,b)=>b.last-a.last||b.count-a.count||sIdx(a.name)-sIdx(b.name):(a,b)=>(isEmo(a.name)-isEmo(b.name))||a.name.localeCompare(b.name,'ja'));
   const nt=tagN(q),exact=nt&&allTags().some(o=>o.name.toLowerCase()===nt.toLowerCase());
   h.querySelector('.tp-list').innerHTML=(nt&&!exact?`<button type="button" class="tgb new" data-tpnew="${esc(nt)}">＋「${esc(tagLabel(nt))}」を作る</button>`:'')+(arr.map(o=>tagBtn(o.name,'data-tp',sel.has(o.name.toLowerCase()),o.count?`<small>${o.count}</small>`:'')).join('')||(nt?'':'<p class="hint">タグはまだありません。上の欄に入れて作れます</p>'));
  };
@@ -429,6 +437,7 @@ function composer(host,entry,onSaved){
  host.innerHTML=`<div class="comp">
   <textarea rows="3" aria-label="ことば" placeholder="いつでも、なんどでも、ひとことでも">${esc(text)}</textarea>
   <div class="att" hidden></div>
+  <div class="trow1" role="group" aria-label="よく使うタグ"></div>
   <div class="panel" hidden></div>
   ${entry?`<input type="datetime-local" class="when" aria-label="日時" value="${localDT(entry.at)}">`:''}
   <div class="tools">
@@ -454,11 +463,12 @@ function composer(host,entry,onSaved){
   const h=[];
   if(d.weather)h.push(`<span class="chip">${esc(wxText(d.weather))}<button type="button" class="x" data-rm="wx" aria-label="天気を外す">×</button></span>`);
   if(d.place)h.push(`<span class="chip">${PIN}${esc(d.place.name)}<button type="button" class="x" data-rm="pl" aria-label="場所を外す">×</button></span>`);
-  for(const t of d.tags.values())h.push(`<span class="chip">${esc(tagLabel(t))}<button type="button" class="x" data-rmtag="${esc(t)}" aria-label="${esc(tagLabel(t))}を外す">×</button></span>`);
   d.photos.forEach((p,i)=>h.push(`<span class="thumb"><img data-i="${i}" alt="追加した写真"><button type="button" class="x" data-rm="${i}" aria-label="写真を外す">×</button></span>`));
-  att.innerHTML=h.join('');att.hidden=!h.length;
+  att.innerHTML=h.join('');att.hidden=!h.length;drawTagRow();
   att.querySelectorAll('img[data-i]').forEach(async im=>{const p=d.photos[+im.dataset.i];im.src=p.url||await photoURL(p.pid)});
  }
+ function drawTagRow(){const row=c.querySelector('.trow1');if(!row)return;const sel=[...d.tags.values()];const sk=new Set(sel.map(t=>t.toLowerCase()));const sug=frequentTags(12).filter(t=>!sk.has(t.toLowerCase())).slice(0,Math.max(0,3-sel.length));
+  row.innerHTML=[...sel.map(t=>tagBtn(t,'data-tg',true)),...sug.map(t=>tagBtn(t,'data-tg',false))].join('')}
  drawAtt();
  const recent=()=>{const seen=new Set(),out=[];for(const e of [...entries].sort((a,b)=>b.at-a.at)){const p=e.place;if(p?.name&&!seen.has(p.name)){seen.add(p.name);out.push(p)}if(out.length>=30)break}return out};
  let plList=[];
@@ -469,7 +479,7 @@ function composer(host,entry,onSaved){
  panel.addEventListener('input',e=>{if(e.target.matches('.plname'))showHist()});
  fis.forEach(fi=>fi.addEventListener('change',async()=>{const files=[...fi.files];fi.value='';if(!files.length)return;toast('写真を準備しています…');const max=+LS.get('photoMax',1200);for(const f of files){try{const blob=await shrink(f,max);d.photos.push({blob,url:URL.createObjectURL(blob)})}catch(e){toast('読み込めない写真がありました')}}drawAtt()}));
  c.addEventListener('click',async ev=>{
-  const tb=ev.target.closest('[data-tg]');if(tb){const t=tb.dataset.tg,k=t.toLowerCase();d.tags.has(k)?d.tags.delete(k):d.tags.set(k,t);tb.setAttribute('aria-pressed',d.tags.has(k));return}
+  const tb=ev.target.closest('[data-tg]');if(tb){const t=tb.dataset.tg,k=t.toLowerCase();d.tags.has(k)?d.tags.delete(k):d.tags.set(k,t);drawTagRow();return}
   if(ev.target.closest('[data-tgadd]')){tagPicker(d.tags,sel=>{d.tags=sel;drawAtt()});return}
   const rt=ev.target.closest('[data-rmtag]');if(rt){d.tags.delete(rt.dataset.rmtag.toLowerCase());drawAtt();return}
   const rm=ev.target.closest('[data-rm]');if(rm){const k=rm.dataset.rm;if(k==='wx')d.weather=null;else if(k==='pl')d.place=null;else{const p=d.photos.splice(+k,1)[0];if(p?.url)URL.revokeObjectURL(p.url)}drawAtt();return}
@@ -547,9 +557,9 @@ function renderSearch(){
 let deferredPrompt=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const THEMES=[['auto','自動','#fbf6ee','#fffdf9','#e8735a'],['wa','和のしつらえ','#f2ede2','#fbf8f1','#a8432f'],['sky','青空と野原','linear-gradient(#9fd2ff,#eef8ea 70%,#8fc56f 70%)','#fff','#2f8fd8'],['forest','森の中','linear-gradient(#f0f4ea,#c8dbbf 65%,#6f9567 65%)','#f8fbf4','#4f7d3a'],['star','星空','radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1px 1px at 40% 75%,#fff,transparent),linear-gradient(#070b20,#2a2f63)','#18204a','#f2c66d'],['mono','モノトーン','linear-gradient(#0000000f 1px,transparent 1px) 0 0/100% 10px,#f3f3f1','#fff','#141414']];
-const THCOLOR={auto:'#e8735a',wa:'#a8432f',sky:'#2f8fd8',forest:'#4f7d3a',star:'#0d1330',mono:'#f3f3f1'};
-function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='auto';document.documentElement.dataset.th=t;LS.set('theme',t);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THCOLOR[t]||'#e8735a';const g=$('#thgrid');if(g)g.querySelectorAll('.thc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t))}
+const THEMES=[['auto','自動','#fbf6ee','#fffdf9','#e8735a'],['wa','和のしつらえ','#f2ede2','#fbf8f1','#a8432f'],['sky','青空と野原','linear-gradient(#9fd2ff,#eef8ea 70%,#8fc56f 70%)','#fff','#2f8fd8'],['forest','森の中','linear-gradient(#f0f4ea,#c8dbbf 65%,#6f9567 65%)','#f8fbf4','#4f7d3a'],['star','星空','radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1px 1px at 40% 75%,#fff,transparent),linear-gradient(#070b20,#2a2f63)','#18204a','#f2c66d'],['city','シティ','linear-gradient(transparent 55%,#a9aeb7 55%) 0 0/9px 100%,linear-gradient(#f1f2f4,#d9dce0)','#fff','#ffc400']];
+const THCOLOR={auto:'#e8735a',wa:'#a8432f',sky:'#2f8fd8',forest:'#4f7d3a',star:'#0d1330',city:'#e7e8ea'};
+function applyTheme(t){if(t==='mono')t='city';if(!THEMES.some(x=>x[0]===t))t='auto';document.documentElement.dataset.th=t;LS.set('theme',t);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THCOLOR[t]||'#e8735a';const g=$('#thgrid');if(g)g.querySelectorAll('.thc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t))}
 function renderThemes(){const cur=LS.get('theme','auto');$('#thgrid').innerHTML=THEMES.map(([k,n,bg,card,acc])=>`<button type="button" class="thc" data-th="${k}" aria-pressed="${k===cur}"><i style="background:${bg};--pc:${card};--pa:${acc}"></i><span>${n}</span></button>`).join('')}
 function renderTagAdmin(){return;const hid=hiddenTags();const arr=allTags().sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'ja'));
  $('#tagAdmin').innerHTML=arr.length?arr.map(o=>`<button type="button" class="tgb${isEmo(o.name)?' e':''}${hid.has(o.name.toLowerCase())?' off':''}" data-tadm="${esc(o.name)}">${esc(tagLabel(o.name))}<small>${o.count}</small></button>`).join(''):'<p class="hint">タグはまだありません</p>'}
@@ -570,7 +580,7 @@ function tagManager(){
   <p class="hint" style="margin:6px 6px 4px">名前は直接書きかえられます。目のボタンで入力時の一覧に出す・出さないを、ごみ箱で削除を切りかえます。既にある名前にすると、2つのタグが1つにまとまります。</p>
   <div class="prow" style="margin:6px 0 4px"><input class="field" id="tnew" maxlength="20" placeholder="新しいタグを追加"><button class="btn" data-x="tadd">追加</button></div>
   <div id="tlist"></div>
-  <div style="margin:18px 0 6px;text-align:center"><button type="button" class="btn" data-x="treset">最初のタグに戻す</button><p class="hint" style="margin:8px 6px 0">散歩・買物・畑・読書・やりたい事・俳句と顔文字の並びに戻し、一覧に出さない設定も元に戻します。これまでの記録に付いたタグはそのまま残ります。</p></div>`,async(x,b)=>{
+  <div style="margin:18px 0 6px;text-align:center"><button type="button" class="btn" data-x="treset">最初のタグに戻す</button><p class="hint" style="margin:8px 6px 0">散歩・朝食・畑・読書・やりたい事・俳句と顔文字の並びに戻し、一覧に出さない設定も元に戻します。これまでの記録に付いたタグはそのまま残ります。</p></div>`,async(x,b)=>{
   if(x==='close'){closeSheet();mountHome();return}
   if(x==='tadd'){const n=tagN($('#tnew').value);if(!n)return;if(allTags().some(o=>o.name.toLowerCase()===n.toLowerCase())){toast('すでにあります');return}LS.set('starterTags',uniqTags([...starter(),n]));$('#tnew').value='';drawList();toast('追加しました');return}
   if(x==='treset'){if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='本当に戻す';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.textContent='最初のタグに戻す'}},4000);return}
@@ -580,7 +590,7 @@ function tagManager(){
   if(x==='tdel'){if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='削除する';setTimeout(()=>{if(b.isConnected){b.classList.remove('armed');b.innerHTML=TRASH}},4000);return}
    try{await rewriteTag(name,null);toast(`${tagLabel(name)}を削除しました`)}catch(e){toast('削除できませんでした')}drawList()}
  });
- const drawList=()=>{const hid=hiddenTags();const st=tagStats();const arr=allTags().sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'ja'));
+ const drawList=()=>{const hid=hiddenTags();const st=tagStats();const arr=allTags().sort(tagCmp);
   $('#tlist').innerHTML=arr.map(o=>{const off=hid.has(o.name.toLowerCase());return `<div class="trow${off?' off':''}" data-name="${esc(o.name)}"><input class="field tn" value="${esc(o.name)}" maxlength="20" aria-label="${esc(tagLabel(o.name))}の名前"><small>${o.count}件</small><button type="button" class="ib" data-x="vis" aria-pressed="${!off}" aria-label="${off?'一覧に出す':'一覧に出さない'}">${off?EYEOFF:EYE}</button><button type="button" class="ib" data-x="tdel" aria-label="削除">${TRASH}</button></div>`}).join('')||'<p class="hint c">タグはまだありません</p>'};
  drawList();
  const list=$('#tlist');
@@ -627,7 +637,14 @@ function openPage(k){
  const days=[...new Set(entries.map(e=>dkey(e.at)))].sort(),i=days.indexOf(k);
  const [y,m,d]=k.split('-').map(Number),w=WD[new Date(y,m-1,d).getDay()];
  const wx=list.find(e=>e.weather)?.weather;
- const body=list.map(e=>`${e.text?`<p>${esc(e.text).replace(/\n/g,'<br>')}</p>`:''}${(e.photos||[]).length?`<div class="pph">${e.photos.map(p=>`<img data-pid="${esc(p)}" alt="写真">`).join('')}</div>`:''}`).join('');
+ let body='',pend=[];
+ const imgs=ps=>ps.map(p=>`<img data-pid="${esc(p)}" alt="写真">`).join('');
+ const flush=()=>{if(pend.length){body+=`<div class="pph${pend.length===1?' one':''}">${imgs(pend)}</div>`;pend=[]}};
+ for(const e of list){const ph=e.photos||[];
+  if(!e.text){pend.push(...ph);continue}
+  flush();body+=`<p${ph.length?' class="wp"':''}>${esc(e.text).replace(/\n/g,'<br>')}</p>`;
+  if(ph.length)body+=`<div class="pph${ph.length===1?' one':''}">${imgs(ph)}</div>`}
+ flush();
  const tags=uniqTags(list.flatMap(e=>e.tags||[])),places=[...new Set(list.map(e=>e.place?.name).filter(Boolean))];
  const h=$('#page');pageKey=k;h.hidden=false;
  h.innerHTML=`<article class="paper"><button type="button" class="pg-close" data-pg="close" aria-label="閉じる">×</button>
