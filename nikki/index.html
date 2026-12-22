@@ -211,6 +211,11 @@ details.otd:not([open]){padding-bottom:12px}
 .note{margin:6px 0}
 .sedit{display:inline-flex;align-items:center;background:var(--bg);border-radius:22px;padding:4px 4px 4px 10px;margin:3px}.sedit .x{width:32px;height:32px;padding:0}
 .prow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ustat{margin:6px 0;font-weight:700}
+.uy{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.uy i{display:block;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.uy i b{display:block;height:100%;background:var(--acc)}
+.uy span:last-child{color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+#bkScope{max-width:100%}
 .thgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}
 .thc{border:2px solid var(--line);border-radius:16px;padding:0;overflow:hidden;background:none;text-align:center;font-size:13px;color:var(--ink)}
 .thc[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
@@ -239,15 +244,17 @@ details.otd:not([open]){padding-bottom:12px}
   <p class="note">これから追加する写真に使います。大きいほど保存容量を使います。</p></div>
  <div class="grp"><h3>バックアップ</h3>
   <p class="note" id="bkinfo"></p>
-  <div class="brow"><button class="btn fill" id="bkDl">ファイルに書き出す</button><button class="btn" id="bkShare">共有して保存</button><button class="btn" id="bkIn">バックアップから戻す</button></div>
-  <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
-  <p class="note">記録はこの端末のブラウザの中だけに保存されています。ときどき書き出しておくと安心です。「共有して保存」を使うと、Googleドライブなどに保存できます。</p></div>
+  <div class="row"><label for="bkScope">書き出す範囲</label><select id="bkScope" class="sel"></select></div>
+  <p class="note" id="bkHint"></p>
+  <div class="brow"><button class="btn fill" id="bkMake">バックアップを作る</button><button class="btn" id="bkIn">バックアップから戻す</button></div>
+  <input type="file" id="bkFile" accept=".zip,application/zip,.json,application/json,text/plain" multiple hidden>
+  <p class="note">記録はこの端末のブラウザの中だけに保存されています。ときどき書き出しておくと安心です。バックアップはZIPファイルで、開くと写真が日付の名前で入っています。戻すときは、分けて作ったファイルをまとめて選べます。</p></div>
  <div class="grp"><h3>パスコードロック</h3>
   <div class="row"><span id="lockState"></span><span class="brow" style="margin:0"><button class="btn" id="lockChange" hidden>変更</button><button class="btn" id="lockBtn"></button></span></div>
   <p class="note">開いたときに4けたの数字をたずねます。のぞき見を防ぐための簡単なロックで、データの暗号化はしていません。</p></div>
  <div class="grp"><h3>ホーム画面に追加</h3>
   <p class="note" id="installInfo"></p><button class="btn fill" id="installBtn" hidden>ホーム画面に追加する</button></div>
- <div class="grp"><h3>保存の状況</h3><p class="note" id="usage"></p></div>
+ <div class="grp"><h3>保存の状況</h3><p class="ustat" id="ustat"></p><div id="uyears"></div><p class="note" id="usage"></p></div>
  <p class="foot">ひとひら日記　提供：soranoiro.net</p>
 </section>
 </main>
@@ -391,9 +398,16 @@ const rq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>
 const st=(n,m='readonly')=>db.transaction(n,m).objectStore(n);
 const getAll=n=>rq(st(n).getAll());
 const get=(n,k)=>rq(st(n).get(k));
-const put=(n,v)=>rq(st(n,'readwrite').put(v));
-const del=(n,k)=>rq(st(n,'readwrite').delete(k));
+const phSize=new Map();
+const put=(n,v)=>rq(st(n,'readwrite').put(v)).then(r=>{if(n==='photos')phSize.set(v.id,v.blob.size);return r});
+const del=(n,k)=>rq(st(n,'readwrite').delete(k)).then(r=>{if(n==='photos')phSize.delete(k);return r});
 const clr=n=>rq(st(n,'readwrite').clear());
+const loadSizes=()=>new Promise((res,rej)=>{const r=st('photos').openCursor();r.onsuccess=()=>{const c=r.result;if(!c)return res();phSize.set(c.value.id,c.value.blob?.size||0);c.continue()};r.onerror=()=>rej(r.error)});
+const mb=n=>n>=1073741824?(n/1073741824).toFixed(1)+'GB':n>=10485760?Math.round(n/1048576)+'MB':(n/1048576).toFixed(1)+'MB';
+const sizeOf=list=>list.reduce((a,e)=>a+(e.photos||[]).reduce((x,p)=>x+(phSize.get(p)||0),0),0);
+const photoTotal=()=>[...phSize.values()].reduce((a,b)=>a+b,0);
+const pendingList=()=>entries.filter(e=>!e.bk);
+const BIG=500*1048576;
 const persist=()=>{try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}};
 
 const urlCache=new Map();
@@ -537,7 +551,9 @@ function setView(v,dir=0){view=v;document.querySelectorAll('.view').forEach(s=>{
 function mountHome(){composer($('#composer'),null,()=>{mountHome();toast('つづりました');renderHome()})}
 function renderHome(){
  const lb=LS.get('lastBackup',0),days=lb?Math.floor((Date.now()-lb)/864e5):null;
- $('#banner').innerHTML=entries.length&&(days===null||days>=14)?`<div class="banner"><span>${days===null?'まだバックアップがありません。':`最後のバックアップから${days}日たちました。`}</span><button class="btn" data-go="set">バックアップ</button></div>`:'';
+ const pend=pendingList().length,step=Math.floor(photoTotal()/BIG);
+ $('#banner').innerHTML=pend&&(days===null||days>=14)?`<div class="banner"><span>${days===null?'まだバックアップがありません。':`最後のバックアップから${days}日たちました。`}</span><button class="btn" data-go="set">バックアップ</button></div>`
+  :step>LS.get('bigSeen',0)?`<div class="banner"><span>写真が約${mb(photoTotal())}になりました。年ごとに分けたバックアップをおすすめします。</span><button class="btn" data-big="${step}">見る</button></div>`:'';
  {const tk=dkey(Date.now()),y0=+tk.slice(0,4),ys=new Set();let cnt=0;for(const e of entries){const k=dkey(e.at),y=+k.slice(0,4);if(k.slice(5)===tk.slice(5)&&y<y0){ys.add(y);cnt++}}
   $('#onthisday').innerHTML=cnt?`<button class="otdbtn" data-otdgo><span><b>${[...ys].sort((a,b)=>b-a).map(y=>`${y0-y}年前`).join('・')}の今日</b><small>${cnt}件の記録</small></span><span class="go">カレンダーで見る ›</span></button>`:''}
  const g=groupByDay(entries),keys=[...g.keys()];
@@ -582,7 +598,7 @@ async function rewriteTag(oldName,newName){
  const src=`[#＃]${rx}(?=$|[${TSTOP}])`;
  for(const e of entries){const has=(e.tags||[]).some(t=>t.toLowerCase()===ok),tx=new RegExp(src,'iu').test(e.text||'');if(!has&&!tx)continue;
   const tags=(e.tags||[]).filter(t=>t.toLowerCase()!==ok);if(newName)tags.push(newName);
-  e.tags=uniqTags(tags);if(e.text)e.text=e.text.replace(new RegExp(src,'giu'),newName?'#'+newName:oldName);await put('entries',e)}
+  delete e.bk;e.updated=Date.now();e.tags=uniqTags(tags);if(e.text)e.text=e.text.replace(new RegExp(src,'giu'),newName?'#'+newName:oldName);await put('entries',e)}
  const stl=starter();if(stl.some(t=>t.toLowerCase()===ok))LS.set('starterTags',uniqTags(stl.map(t=>t.toLowerCase()===ok?newName:t).filter(Boolean)));
  const hid=hiddenTags();if(hid.has(ok)){hid.delete(ok);if(newName)hid.add(newName.toLowerCase());LS.set('hiddenTags',[...hid])}
 }
@@ -633,13 +649,14 @@ async function renderSet(){
  $('#pmax').value=String(LS.get('photoMax',1200));
  const lb=LS.get('lastBackup',0);
  $('#bkinfo').textContent=`記録 ${entries.length}件・最後のバックアップ：${lb?dayLabel(dkey(lb)):'まだありません'}`;
+ renderBackup();
  const L=LS.get('lock',null);
  $('#lockState').textContent=L?'オン（4けた）':'オフ';$('#lockBtn').textContent=L?'オフにする':'オンにする';$('#lockChange').hidden=!L;
  $('#installBtn').hidden=!(deferredPrompt&&!standalone());
  $('#installInfo').textContent=standalone()?'ホーム画面から使っています。この使い方だとデータが消えにくくなります。'
   :isIOS?'Safariの共有ボタン（四角から上向きの矢印）から「ホーム画面に追加」を選んでください。ホーム画面から開くと、データが消えにくくなり、すぐ書けます。'
   :deferredPrompt?'下のボタンから、アプリのように使えるよう追加できます。':'ブラウザのメニューから「ホーム画面に追加」または「アプリをインストール」を選んでください。';
- let u='';try{const e=await navigator.storage.estimate();u=`使っている容量：約${(e.usage/1048576).toFixed(1)}MB。`}catch(e){}
+ let u='';try{const e=await navigator.storage.estimate();u=`アプリ全体で使っている容量：約${mb(e.usage)}。`;if(e.quota&&e.usage/e.quota>.8)u+='ブラウザに保存できる量の残りが少なくなっています。早めにバックアップしてください。'}catch(e){}
  let p=false;try{p=await navigator.storage.persisted()}catch(e){}
  $('#usage').textContent=u+(p?'データは消えにくい設定になっています。':'ブラウザの判断でデータが消される場合があります。ホーム画面に追加して使い、ときどきバックアップしてください。');
 }
@@ -680,7 +697,7 @@ async function doShare(s){
  try{if(s.files.length&&navigator.canShare?.({files:s.files,text:s.text})){await navigator.share({files:s.files,text:s.text});return}if(navigator.share){await navigator.share({text:s.text});return}}catch(err){if(err.name==='AbortError')return}
  try{await navigator.clipboard.writeText(s.text);toast('文章をコピーしました')}catch(err){toast('この端末では共有できませんでした')}
 }
-async function removeEntry(e){await del('entries',e.id);for(const p of e.photos||[]){await del('photos',p);const u=urlCache.get(p);if(u)URL.revokeObjectURL(u);urlCache.delete(p)}entries=entries.filter(v=>v.id!==e.id)}
+async function removeEntry(e){await del('entries',e.id);LS.set('deleted',[...LS.get('deleted',[]),{id:e.id,at:Date.now()}]);for(const p of e.photos||[]){await del('photos',p);const u=urlCache.get(p);if(u)URL.revokeObjectURL(u);urlCache.delete(p)}entries=entries.filter(v=>v.id!==e.id)}
 function actions(id){
  const e=entries.find(x=>x.id===id);if(!e)return;
  let prep=null;shareData(e).then(v=>prep=v);
@@ -704,32 +721,132 @@ function dayActions(k){
  });
 }
 
-/* ---- バックアップ ---- */
-const toDataURL=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(b)});
-async function buildBackup(){
- const ph=[];for(const p of await getAll('photos'))ph.push({id:p.id,data:await toDataURL(p.blob)});
- const json=JSON.stringify({app:'hitohira-nikki',v:1,exported:new Date().toISOString(),entries,photos:ph});
- return new File([json],`hitohira-nikki_${dkey(Date.now())}.json`,{type:'text/plain'});
+/* ---- バックアップ（ZIP） ---- */
+const CRCT=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+// 写真は圧縮せずそのまま入れる。中身は1枚ずつ読むので、メモリーを一度に使わない
+function zipWriter(){
+ const parts=[],cen=[];let off=0,n=0;
+ return {
+  async add(name,blob,time){
+   const nm=new TextEncoder().encode(name),crc=crc32(new Uint8Array(await blob.arrayBuffer())),d=new Date(time);
+   const dt=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dd=(Math.max(0,d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+   if(off+blob.size>4e9||n>=65000)throw new Error('toobig');
+   const L=new DataView(new ArrayBuffer(30));L.setUint32(0,0x04034b50,true);L.setUint16(4,20,true);L.setUint16(6,0x800,true);L.setUint16(10,dt,true);L.setUint16(12,dd,true);L.setUint32(14,crc,true);L.setUint32(18,blob.size,true);L.setUint32(22,blob.size,true);L.setUint16(26,nm.length,true);
+   const C=new DataView(new ArrayBuffer(46));C.setUint32(0,0x02014b50,true);C.setUint16(4,20,true);C.setUint16(6,20,true);C.setUint16(8,0x800,true);C.setUint16(12,dt,true);C.setUint16(14,dd,true);C.setUint32(16,crc,true);C.setUint32(20,blob.size,true);C.setUint32(24,blob.size,true);C.setUint16(28,nm.length,true);C.setUint32(42,off,true);
+   parts.push(L.buffer,nm,blob);cen.push(C.buffer,nm);off+=30+nm.length+blob.size;n++;
+  },
+  finish(name){
+   const size=cen.reduce((a,b)=>a+b.byteLength,0),E=new DataView(new ArrayBuffer(22));
+   E.setUint32(0,0x06054b50,true);E.setUint16(8,n,true);E.setUint16(10,n,true);E.setUint32(12,size,true);E.setUint32(16,off,true);
+   return new File([...parts,...cen,E.buffer],name,{type:'application/zip'});
+  }};
 }
-let bkFile=null;
-async function exportData(mode){
- if(!db)return;
- const file=bkFile||await buildBackup();bkFile=null;
- if(mode==='share'){
-  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'ひとひら日記のバックアップ'});LS.set('lastBackup',Date.now());toast('バックアップしました');renderSet()}catch(e){if(e.name!=='AbortError')toast('共有できませんでした。「ファイルに書き出す」をお使いください')}return}
-  toast('この端末では共有できないため、ファイルに書き出します');
- }
- const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
- LS.set('lastBackup',Date.now());toast('バックアップを書き出しました');renderSet();
+async function zipOpen(file){
+ const tail=Math.min(file.size,65557),tb=new DataView(await file.slice(file.size-tail).arrayBuffer());
+ let i=tail-22;while(i>=0&&tb.getUint32(i,true)!==0x06054b50)i--;if(i<0)throw new Error('zip');
+ const cnt=tb.getUint16(i+10,true),cs=tb.getUint32(i+12,true),co=tb.getUint32(i+16,true);
+ const buf=await file.slice(co,co+cs).arrayBuffer(),v=new DataView(buf),m=new Map();let q=0;
+ for(let k=0;k<cnt;k++){if(v.getUint32(q,true)!==0x02014b50)throw new Error('zip');
+  const nl=v.getUint16(q+28,true),xl=v.getUint16(q+30,true),cl=v.getUint16(q+32,true);
+  m.set(new TextDecoder().decode(new Uint8Array(buf,q+46,nl)),{method:v.getUint16(q+10,true),crc:v.getUint32(q+16,true),size:v.getUint32(q+20,true),off:v.getUint32(q+42,true)});q+=46+nl+xl+cl}
+ return {names:[...m.keys()],has:x=>m.has(x),async read(name){
+  const e=m.get(name),h=new DataView(await file.slice(e.off,e.off+30).arrayBuffer()),at=e.off+30+h.getUint16(26,true)+h.getUint16(28,true);
+  let b=file.slice(at,at+e.size);
+  if(e.method===8)b=await new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob();else if(e.method!==0)throw new Error('zip');
+  const a=await b.arrayBuffer();if(crc32(new Uint8Array(a))!==e.crc)throw new Error('crc');return a}};
+}
+const yearOf=e=>new Date(e.at).getFullYear();
+const freshDeleted=()=>LS.get('deleted',[]).filter(x=>!x.bk);
+function scopeList(sc){return sc==='diff'?pendingList():sc==='all'?[...entries]:entries.filter(e=>String(yearOf(e))===sc)}
+function renderBackup(){
+ const years=[...new Set(entries.map(yearOf))].sort((a,b)=>b-a),pend=pendingList(),sel=$('#bkScope'),cur=sel.value;
+ const opt=(v,l,list)=>`<option value="${v}">${l}（${list.length}件・${mb(sizeOf(list))}）</option>`;
+ sel.innerHTML=opt('diff','未保存の分',pend)+opt('all','すべて',entries)+years.map(y=>opt(y,y+'年',scopeList(String(y)))).join('');
+ if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+ scopeHint();
+ const tot=photoTotal(),max=Math.max(1,...years.map(y=>sizeOf(scopeList(String(y)))));
+ $('#ustat').textContent=`写真 ${phSize.size}枚・約${mb(tot)}`;
+ $('#uyears').innerHTML=years.map(y=>{const l=scopeList(String(y)),z=sizeOf(l),n=l.reduce((a,e)=>a+(e.photos||[]).length,0);return `<div class="uy"><span>${y}年</span><i><b style="width:${(z/max*100).toFixed(1)}%"></b></i><span>${n}枚・${mb(z)}</span></div>`}).join('');
+}
+function scopeHint(){
+ const sc=$('#bkScope').value,l=scopeList(sc),z=sizeOf(l);
+ $('#bkMake').disabled=!(l.length||(sc==='diff'&&freshDeleted().length));
+ $('#bkHint').textContent=z>300*1048576?'写真が多いため、作成や保存に時間がかかります。うまくいかないときは、年ごとに分けてください。'
+  :sc==='diff'?(l.length?'新しく書いた記録と、直した記録だけを書き出します。前に作ったバックアップも、消さずに残しておいてください。':'新しい記録はすべてバックアップ済みです。'):'';
+}
+async function buildBackup(sc,onStep){
+ const list=scopeList(sc).sort((a,b)=>a.at-b.at),z=zipWriter(),map={},ids=new Set(list.map(e=>e.id)),cnt={};
+ const total=list.reduce((a,e)=>a+(e.photos||[]).length,0);let done=0,lost=0;
+ for(const e of [...entries].sort((a,b)=>a.at-b.at))for(const pid of e.photos||[]){
+  const k=dkey(e.at);cnt[k]=(cnt[k]||0)+1;if(!ids.has(e.id))continue;
+  const p=await get('photos',pid);onStep?.(++done,total);if(!p?.blob){lost++;continue}
+  const name=`photos/${k}_${cnt[k]}.jpg`;await z.add(name,p.blob,e.at);map[pid]=name}
+ const now=Date.now(),deleted=LS.get('deleted',[]).map(({id,at})=>({id,at}));
+ const json=JSON.stringify({app:'hitohira-nikki',v:2,scope:sc,exported:new Date(now).toISOString(),entries:list.map(({bk,...e})=>e),deleted,photos:map});
+ await z.add('diary.json',new Blob([json]),now);
+ return {file:z.finish(`hitohira-nikki_${sc}_${dkey(now)}.zip`),snap:list.map(e=>[e.id,e.updated]),del:new Set(deleted.map(x=>x.id)),lost};
+}
+// 書き出しが済んだ記録に印をつける。作成中に直した記録は、印をつけず次回に回す
+async function markBacked(b){
+ const m=new Map(b.snap),s=st('entries','readwrite'),ps=[];
+ for(const e of entries)if(m.has(e.id)&&m.get(e.id)===e.updated&&!e.bk){e.bk=1;ps.push(rq(s.put(e)))}
+ await Promise.all(ps);
+ LS.set('deleted',LS.get('deleted',[]).map(x=>b.del.has(x.id)?{...x,bk:1}:x));
+ LS.set('lastBackup',Date.now());toast('バックアップしました');renderSet();
+}
+async function makeBackup(){
+ if(!db)return;const btn=$('#bkMake');btn.disabled=true;btn.textContent='準備しています…';let b;
+ try{b=await buildBackup($('#bkScope').value,(i,n)=>{btn.textContent=`準備しています… ${i}/${n}`})}
+ catch(e){toast(e.message==='toobig'?'大きすぎて1つにまとめられません。年ごとに分けてください':'準備できませんでした。年ごとに分けてお試しください');return}
+ finally{btn.textContent='バックアップを作る';scopeHint()}
+ let can=false;try{can=!!navigator.canShare?.({files:[b.file]})}catch(e){}
+ sheet(`<p class="sh-t">バックアップができました（約${mb(b.file.size)}）</p><p class="hint" style="margin:0 6px 12px">${can?'「共有して保存」で、Googleドライブや「ファイル」などの保存先を選べます。':'「ファイルに保存」で端末に保存できます。Googleドライブに置くときは、保存したファイルをドライブのアプリから追加してください。'}${b.lost?`<br>見つからない写真が${b.lost}枚あり、含まれていません。`:''}</p><div class="acts">${can?'<button data-x="share">共有して保存</button>':''}<button data-x="dl">ファイルに保存</button><button data-x="no">やめる</button></div>`,async x=>{
+  if(x==='no'){closeSheet();return}
+  if(x==='share'){try{await navigator.share({files:[b.file],title:'ひとひら日記のバックアップ'});closeSheet();await markBacked(b)}catch(e){if(e.name!=='AbortError')toast('共有できませんでした。「ファイルに保存」をお使いください')}return}
+  if(x==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(b.file);a.download=b.file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),600000);
+   closeSheet();if(await ask('ファイルは保存できましたか？','保存できた',false))await markBacked(b);else toast('バックアップ済みにはしていません')}
+ });
 }
 async function migrate(){for(const e of entries)if(Array.isArray(e.stamps)&&!e.tags){e.tags=uniqTags(e.stamps);delete e.stamps;try{await put('entries',e)}catch(x){}}}
-async function importData(file){
- try{const j=JSON.parse(await file.text());if(!['hitohira-nikki','hitokoto-nikki'].includes(j.app)||!Array.isArray(j.entries))throw new Error('format');
-  if(!await ask(`${j.entries.length}件の記録を読み込みます。同じ記録は上書きされ、それ以外の記録はそのまま残ります。`,'読み込む',false))return;
-  for(const p of j.photos||[]){const b=await (await fetch(p.data)).blob();await put('photos',{id:p.id,blob:b})}
-  for(const e of j.entries)if(e&&e.id&&e.at)await put('entries',e);
-  entries=await getAll('entries');await migrate();toast(`${j.entries.length}件を読み込みました`);render();
- }catch(e){toast('バックアップファイルを読み込めませんでした')}
+async function openBackup(file){
+ const head=new Uint8Array(await file.slice(0,2).arrayBuffer());let j,photo,has;
+ if(head[0]===0x50&&head[1]===0x4B){
+  const z=await zipOpen(file),jn=z.names.find(n=>/(^|\/)diary\.json$/.test(n)&&!n.startsWith('__MACOSX'));if(!jn)throw new Error('format');
+  const base=jn.slice(0,-10);j=JSON.parse(new TextDecoder().decode(await z.read(jn)));const map=j.photos||{};
+  has=id=>!!map[id]&&z.has(base+map[id]);photo=async id=>new Blob([await z.read(base+map[id])],{type:'image/jpeg'});
+ }else{
+  j=JSON.parse(await file.text());const map=new Map((Array.isArray(j.photos)?j.photos:[]).map(p=>[p.id,p.data]));
+  has=id=>String(map.get(id)||'').startsWith('data:');photo=async id=>(await fetch(map.get(id))).blob();
+ }
+ if(!['hitohira-nikki','hitokoto-nikki'].includes(j.app)||!Array.isArray(j.entries))throw new Error('format');
+ return {j,has,photo,time:Date.parse(j.exported)||0};
+}
+async function importData(files){
+ if(!db)return;const bs=[];
+ for(const f of files){try{bs.push(await openBackup(f))}catch(e){toast(`読み込めないファイルがあります：${f.name}`);return}}
+ bs.sort((a,b)=>a.time-b.time);
+ const n=new Set(bs.flatMap(b=>b.j.entries.map(e=>e?.id))).size;
+ if(!await ask(`${files.length>1?files.length+'つのファイルから、':''}${n}件の記録を読み込みます。同じ記録は新しい方を残し、それ以外の記録はそのまま残ります。バックアップを作る前に消した記録は、消した状態になります。`,'読み込む',false))return;
+ toast('読み込んでいます…');let lost=0,kept=0;const ok=new Set();
+ try{
+  for(const b of bs){
+   for(const r of b.j.entries){
+    if(!r||!r.id||!Number.isFinite(+r.at))continue;const {bk,...e}=r,i=entries.findIndex(x=>x.id===e.id),old=entries[i];
+    if(old&&(old.updated||0)>(e.updated||0)){kept++;continue}
+    const ids=[];for(const pid of e.photos||[]){if(phSize.has(pid)){ids.push(pid);continue}if(!b.has(pid)){lost++;continue}
+     let bl;try{bl=await b.photo(pid)}catch(x){lost++;continue}await put('photos',{id:pid,blob:bl});ids.push(pid)}
+    e.photos=ids;e.bk=1;await put('entries',e);
+    for(const pid of old?.photos||[])if(!ids.includes(pid))await del('photos',pid);
+    if(i>=0)entries[i]=e;else entries.push(e);ok.add(e.id)}
+   const D=Array.isArray(b.j.deleted)?b.j.deleted:[];
+   for(const x of D){const t=entries.find(e=>e.id===x?.id);if(t&&(t.updated||0)<=x.at){await removeEntry(t);ok.delete(t.id)}}
+  }
+  LS.set('deleted',LS.get('deleted',[]).filter(x=>!entries.some(e=>e.id===x.id)));
+  const last=Math.max(...bs.map(b=>b.time));if(last>LS.get('lastBackup',0))LS.set('lastBackup',last);
+  toast(`${ok.size}件を読み込みました${kept?`（${kept}件は今の記録の方が新しいため、そのまま）`:''}${lost?`。写真${lost}枚は見つかりませんでした`:''}`);
+ }catch(e){toast(e?.name==='QuotaExceededError'?'保存できる量をこえたため、途中で止まりました':'途中で読み込めなくなりました。もう一度お試しください')}
+ entries=await getAll('entries');await migrate();render();
 }
 
 /* ---- パスコード ---- */
@@ -756,7 +873,7 @@ function forgotFlow(){
  el.querySelector('#back').onclick=lockPad;
  el.querySelector('#erase').onclick=async ev=>{if(!armed){armed=true;ev.target.textContent='本当に消す（元に戻せません）';return}
   try{if(db){await clr('entries');await clr('photos')}}catch(e){}
-  ['lock','draft','lastBackup'].forEach(k=>LS.del(k));location.reload()};
+  ['lock','draft','lastBackup','deleted','bigSeen'].forEach(k=>LS.del(k));location.reload()};
 }
 function newPass(){
  sheet('<div id="kpHost"></div>');const h=$('#kpHost');let first='';
@@ -775,6 +892,7 @@ document.addEventListener('click',e=>{
  const im=e.target.closest('.ph img,.pph img');if(im&&im.src){$('#viewer img').src=im.src;$('#viewer').hidden=false;return}
  if(e.target.closest('#viewer')){$('#viewer').hidden=true;return}
  if(e.target.closest('[data-moreday]')){homeDays+=20;renderHome();return}
+ const bg=e.target.closest('[data-big]');if(bg){LS.set('bigSeen',+bg.dataset.big);setView('set');return}
  const go=e.target.closest('[data-go]');if(go){setView(go.dataset.go);return}
  const tab=e.target.closest('.tabs button');if(tab){setView(tab.dataset.v);return}
  const ck=e.target.closest('[data-k]');if(ck){calSel=ck.dataset.k===calSel?null:ck.dataset.k;renderCal();return}
@@ -802,12 +920,10 @@ $('#prevM').onclick=()=>{calM--;if(calM<0){calM=11;calY--}renderCal()};
 $('#nextM').onclick=()=>{calM++;if(calM>11){calM=0;calY++}renderCal()};
 let qT;$('#q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(renderSearch,150)});
 $('#pmax').onchange=e=>{LS.set('photoMax',+e.target.value);toast('写真の大きさを変えました')};
-$('#bkDl').onclick=()=>exportData('dl');
-$('#bkShare').onclick=async()=>{if(!db)return;const b=$('#bkShare');b.disabled=true;b.textContent='準備しています…';
- try{bkFile=await buildBackup()}catch(e){toast('準備できませんでした');return}finally{b.disabled=false;b.textContent='共有して保存'}
- sheet(`<p class="sh-t">バックアップの準備ができました（約${(bkFile.size/1048576).toFixed(1)}MB）</p><p class="hint" style="margin:0 6px 12px">次の画面で「ドライブ」などの保存先を選んでください。</p><div class="acts"><button data-x="go">共有する</button><button data-x="no">やめる</button></div>`,x=>{const keep=x==='go';if(!keep)bkFile=null;sheetCancel=null;closeSheet();if(keep)exportData('share')});sheetCancel=()=>{bkFile=null}};
+$('#bkMake').onclick=makeBackup;
+$('#bkScope').onchange=scopeHint;
 $('#bkIn').onclick=()=>$('#bkFile').click();
-$('#bkFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)importData(f)};
+$('#bkFile').onchange=e=>{const f=[...e.target.files];e.target.value='';if(f.length)importData(f)};
 $('#lockBtn').onclick=()=>{if(LS.get('lock',null))verifyThen(()=>{LS.del('lock');closeSheet();toast('パスコードをオフにしました');renderSet()});else newPass()};
 $('#lockChange').onclick=()=>verifyThen(newPass);
 $('#installBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;renderSet()};
@@ -822,7 +938,7 @@ document.addEventListener('keydown',e=>{if(!$('#page').hidden&&$('#viewer').hidd
  const n=new Date();calY=n.getFullYear();calM=n.getMonth();applyTheme(LS.get('theme','auto'));
  $('#today').textContent=dayLabel(dkey(Date.now())).replace(/^\d+年/,'');
  const locked=!!LS.get('lock',null);if(locked)showLock();
- try{db=await openDB();entries=await getAll('entries');await migrate()}catch(e){toast('この端末のブラウザでは保存が使えません')}
+ try{db=await openDB();entries=await getAll('entries');await migrate();await loadSizes()}catch(e){toast('この端末のブラウザでは保存が使えません')}
  const ta=composer($('#composer'),null,()=>{mountHome();toast('つづりました');renderHome()});
  renderHome();
  if(!locked)try{ta.focus({preventScroll:true})}catch(e){}
