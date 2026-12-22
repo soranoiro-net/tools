@@ -762,7 +762,7 @@ function scopeList(sc){return sc==='diff'?pendingList():sc==='all'?[...entries]:
 function renderBackup(){
  const years=[...new Set(entries.map(yearOf))].sort((a,b)=>b-a),pend=pendingList(),sel=$('#bkScope'),cur=sel.value;
  const opt=(v,l,list)=>`<option value="${v}">${l}（${list.length}件・${mb(sizeOf(list))}）</option>`;
- sel.innerHTML=opt('diff','未保存の分',pend)+opt('all','すべて',entries)+years.map(y=>opt(y,y+'年',scopeList(String(y)))).join('');
+ sel.innerHTML=opt('diff','前回以降の分',pend)+opt('all','すべて',entries)+years.map(y=>opt(y,y+'年',scopeList(String(y)))).join('');
  if([...sel.options].some(o=>o.value===cur))sel.value=cur;
  scopeHint();
  const tot=photoTotal(),max=Math.max(1,...years.map(y=>sizeOf(scopeList(String(y)))));
