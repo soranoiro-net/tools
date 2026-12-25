@@ -249,6 +249,9 @@ details.otd:not([open]){padding-bottom:12px}
   <div class="brow"><button class="btn fill" id="bkMake">バックアップを作る</button><button class="btn" id="bkIn">バックアップから戻す</button></div>
   <input type="file" id="bkFile" accept=".zip,application/zip,.json,application/json,text/plain" multiple hidden>
   <p class="note">記録はこの端末のブラウザの中だけに保存されています。ときどき書き出しておくと安心です。バックアップはZIPファイルで、開くと写真が日付の名前で入っています。戻すときは、分けて作ったファイルをまとめて選べます。</p></div>
+ <div class="grp"><h3>日記帳を文書にする</h3>
+  <p class="note">期間やタグを選んで、日記帳の形のPDFや、文章だけのテキストにまとめます。</p>
+  <button class="btn fill" id="docOpen">文書をつくる</button></div>
  <div class="grp"><h3>パスコードロック</h3>
   <div class="row"><span id="lockState"></span><span class="brow" style="margin:0"><button class="btn" id="lockChange" hidden>変更</button><button class="btn" id="lockBtn"></button></span></div>
   <p class="note">開いたときに4けたの数字をたずねます。のぞき見を防ぐための簡単なロックで、データの暗号化はしていません。</p></div>
@@ -324,6 +327,51 @@ details.otd:not([open]){padding-bottom:12px}
 .pg-nav .pg-back{flex:0 0 28%;background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 </style>
 <div id="page" hidden></div>
+<style>
+.dopt{display:grid;gap:10px;margin:0 4px 14px}.dopt label.l{display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:center;gap:8px}
+.dopt .sel,.dopt .field{width:100%}
+.dopt fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.ck{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-size:15px}
+.ck input{width:18px;height:18px;margin:0;accent-color:var(--acc)}
+.dsum{font-weight:700;margin:0 6px}
+#book{position:fixed;inset:0;z-index:23;overflow:auto;color-scheme:light;background:#d9d5cd;--paper:#fff;--ink:#2f2a27;--sub:#6f665f;--rule:#cfdbe6;--line:#ddd;color:var(--ink);font-family:"Klee One","Zen Maru Gothic","Hiragino Maru Gothic ProN",serif}
+.bk-bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:#2f2a27;color:#fff;font-family:system-ui,sans-serif}
+.bk-bar span{flex:1;font-size:13px;line-height:1.4}
+.bk-bar button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #fff8;background:none;color:#fff;font-weight:700;font-size:15px;white-space:nowrap}
+.bk-bar .go{background:#fff;color:#2f2a27;border-color:#fff}
+.bk-in{max-width:640px;margin:12px auto;padding:0 10px 40px}
+.bk-in>section{background:#fff;padding:26px 22px;box-shadow:0 1px 5px #0003}
+.bk-in>.cover,.bk-in>.mon,.sep>.bday{margin-bottom:12px}
+.cover,.mon{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.cover h1{font-size:34px;font-weight:600;margin:0 0 14px;line-height:1.4;overflow-wrap:anywhere}.cover p{margin:0;color:var(--sub);font-size:17px}
+.mon h2{font-size:28px;font-weight:600;margin:0;line-height:1.5}.mon h2 small{display:block;font-size:16px;color:var(--sub);font-weight:400}
+.run>.mon{min-height:0;margin-bottom:0;padding-block:30px 10px}
+.bday .pg-date{padding-right:0;break-after:avoid;break-inside:avoid}
+.bday .pg-body{background:none;min-height:0;padding:0}
+.bday .pg-body p{background:linear-gradient(transparent calc(var(--lh) - 1px),var(--rule) 0) 0 0/100% var(--lh);orphans:2;widows:2;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.bday .pg-body p.wp{break-after:avoid}
+.bday .pph img{cursor:default;break-inside:avoid;box-shadow:0 0 0 1px #0002}
+.bday .pg-foot{break-inside:avoid;break-before:avoid}.bday .pg-body>:last-child{margin-bottom:.8em}
+@page{margin:16mm 15mm 18mm;@bottom-center{content:counter(page);font:10pt serif;color:#6f665f}}
+@page bkcover{@bottom-center{content:""}}
+@media print{
+ html.printing,html.printing body{background:#fff!important;height:auto;overflow:visible}
+ html.printing::before,html.printing::after,html.printing body::before,html.printing body::after{content:none!important;display:none!important}
+ html.printing body>*:not(#book),html.printing .bk-bar{display:none!important}
+ #book{position:static;overflow:visible;background:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .bk-in{max-width:none;margin:0;padding:0}
+ .bk-in>section{padding:0;box-shadow:none;background:none}
+ .bk-in>.cover,.bk-in>.mon,.sep>.bday{margin:0}
+ .cover{page:bkcover;height:80vh;min-height:0;break-after:page}
+ .sep>.mon{height:80vh;min-height:0;break-after:page}
+ .sep>.bday{break-after:page}.bk-in>section:last-child{break-after:auto}
+ .run>.mon{padding:0 0 6mm;break-after:avoid;break-inside:avoid}
+ .run>.mon~.mon{break-before:page}
+ .run>.bday{margin-bottom:6mm}
+ .bday .pg-body{font-size:12pt}.bday .pg-foot,.pg-date .y,.pg-date .w,.pg-date .wx{font-size:10.5pt}.pg-date b{font-size:18pt}
+}
+</style>
+<div id="book" hidden></div>
 <div id="viewer" hidden><img alt="写真"></div>
 <div id="toast" role="status"></div>
 
@@ -663,20 +711,22 @@ async function renderSet(){
 
 /* ---- 日記帳の1ページ ---- */
 let pageKey=null;
+// 写真だけの記録が続くときは、まとめて横2枚ずつ並べる
+function pageBody(list,photo){
+ let body='',pend=[];
+ const row=ps=>`<div class="pph${ps.length===1?' one':''}">${ps.map(p=>`<img data-pid="${esc(p)}" alt="写真">`).join('')}</div>`;
+ const flush=()=>{if(pend.length){body+=row(pend);pend=[]}};
+ for(const e of list){const ph=photo?e.photos||[]:[];
+  if(!e.text){pend.push(...ph);continue}
+  flush();body+=`<p${ph.length?' class="wp"':''}>${esc(e.text).replace(/\n/g,'<br>')}</p>`;if(ph.length)body+=row(ph)}
+ flush();return body;
+}
 function openPage(k){
  const list=entries.filter(e=>dkey(e.at)===k).sort((a,b)=>a.at-b.at);
  const days=[...new Set(entries.map(e=>dkey(e.at)))].sort(),i=days.indexOf(k);
  const [y,m,d]=k.split('-').map(Number),w=WD[new Date(y,m-1,d).getDay()];
  const wx=list.find(e=>e.weather)?.weather;
- let body='',pend=[];
- const imgs=ps=>ps.map(p=>`<img data-pid="${esc(p)}" alt="写真">`).join('');
- const flush=()=>{if(pend.length){body+=`<div class="pph${pend.length===1?' one':''}">${imgs(pend)}</div>`;pend=[]}};
- for(const e of list){const ph=e.photos||[];
-  if(!e.text){pend.push(...ph);continue}
-  flush();body+=`<p${ph.length?' class="wp"':''}>${esc(e.text).replace(/\n/g,'<br>')}</p>`;
-  if(ph.length)body+=`<div class="pph${ph.length===1?' one':''}">${imgs(ph)}</div>`}
- flush();
- const tags=uniqTags(list.flatMap(e=>e.tags||[])),places=[...new Set(list.map(e=>e.place?.name).filter(Boolean))];
+ const body=pageBody(list,true),tags=uniqTags(list.flatMap(e=>e.tags||[])),places=[...new Set(list.map(e=>e.place?.name).filter(Boolean))];
  const h=$('#page');pageKey=k;h.hidden=false;
  h.innerHTML=`<article class="paper"><button type="button" class="pg-close" data-pg="close" aria-label="閉じる">×</button>
   <header class="pg-date"><span class="y">${y}年</span><b>${m}月${d}日</b><span class="w">${w}曜日</span>${wx?`<span class="wx">天気　${esc(wx.icon)} ${esc(wx.label)}</span>`:''}</header>
@@ -687,6 +737,101 @@ function openPage(k){
 }
 function pageStep(dir){if(!pageKey)return;const days=[...new Set(entries.map(e=>dkey(e.at)))].sort(),i=days.indexOf(pageKey)+dir;if(i>=0&&i<days.length)openPage(days[i])}
 function closePage(){$('#page').hidden=true;$('#page').innerHTML='';pageKey=null}
+
+/* ---- 日記帳を文書にする ---- */
+const DOC0={kind:'month',month:'',year:'',from:'',to:'',tag:'',title:'',lay:'sep',cover:true,mon:false,photo:true,place:true,tags:true};
+let bookURLs=[],bookRun=0,docTitle0='';
+function docPick(o){
+ return entries.filter(e=>{const k=dkey(e.at);
+  if(o.kind==='month'&&k.slice(0,7)!==o.month)return false;
+  if(o.kind==='year'&&k.slice(0,4)!==o.year)return false;
+  if(o.kind==='span'&&((o.from&&k<o.from)||(o.to&&k>o.to)))return false;
+  return !o.tag||(e.tags||[]).some(t=>t.toLowerCase()===o.tag.toLowerCase())}).sort((a,b)=>a.at-b.at);
+}
+const ymL=m=>`${+m.slice(0,4)}年${+m.slice(5)}月`,ymdL=k=>`${+k.slice(0,4)}年${+k.slice(5,7)}月${+k.slice(8)}日`;
+const wdOf=k=>{const [y,m,d]=k.split('-').map(Number);return WD[new Date(y,m-1,d).getDay()]};
+function docSpan(o,list){if(o.kind==='month')return ymL(o.month);if(o.kind==='year')return o.year+'年';
+ const a=(o.kind==='span'&&o.from)||dkey(list[0].at),b=(o.kind==='span'&&o.to)||dkey(list[list.length-1].at);return a===b?ymdL(a):`${ymdL(a)} ～ ${ymdL(b)}`}
+const docName=(o,list)=>(o.title||'ひとひら日記').replace(/[\\/:*?"<>|#\s]+/g,'_')+'_'+docSpan(o,list).replace(/ ～ /,'-')+(o.tag&&!isEmo(o.tag)&&!o.title.includes(o.tag)?'_'+o.tag:'');
+function openDoc(){
+ if(!entries.length){toast('まだ記録がありません');return}
+ const o={...DOC0,...LS.get('doc',{})};
+ const ms=[...new Set(entries.map(e=>dkey(e.at).slice(0,7)))].sort().reverse(),ys=[...new Set(ms.map(m=>m.slice(0,4)))];
+ if(!ms.includes(o.month))o.month=ms[0];if(!ys.includes(o.year))o.year=ys[0];
+ const st=[...tagStats().values()].sort(tagCmp);o.tag=st.find(t=>t.name.toLowerCase()===String(o.tag).toLowerCase())?.name||'';
+ const op=(v,l,c)=>`<option value="${esc(v)}"${v===c?' selected':''}>${esc(l)}</option>`,ck=(k,l)=>`<label class="ck"><input type="checkbox" data-o="${k}"${o[k]?' checked':''}>${l}</label>`;
+ sheet(`<p class="sh-t">日記帳を文書にする</p><div class="dopt">
+  <label class="l">範囲<select class="sel" data-o="kind">${op('month','月',o.kind)+op('year','年',o.kind)+op('span','期間を決める',o.kind)+op('all','すべて',o.kind)}</select></label>
+  <label class="l" data-k="month">月<select class="sel" data-o="month">${ms.map(m=>op(m,ymL(m),o.month)).join('')}</select></label>
+  <label class="l" data-k="year">年<select class="sel" data-o="year">${ys.map(y=>op(y,y+'年',o.year)).join('')}</select></label>
+  <label class="l" data-k="span">はじめ<input type="date" class="field" data-o="from" value="${esc(o.from)}"></label>
+  <label class="l" data-k="span">おわり<input type="date" class="field" data-o="to" value="${esc(o.to)}"></label>
+  <label class="l">タグ<select class="sel" data-o="tag">${op('','すべての記録',o.tag)+st.map(t=>op(t.name,`${tagLabel(t.name)}だけ`,o.tag)).join('')}</select></label>
+  <label class="l">題名<input class="field" data-o="title" maxlength="40" placeholder="ひとひら日記" value="${esc(o.title)}"></label>
+  <label class="l">並べ方<select class="sel" data-o="lay">${op('sep','1日を1ページに',o.lay)+op('run','続けて並べる',o.lay)}</select></label>
+  <fieldset aria-label="載せるもの">${ck('photo','写真')+ck('place','場所')+ck('tags','タグ')+ck('cover','表紙')+ck('mon','月の見出し')}</fieldset>
+  <p class="dsum" id="dsum"></p><p class="hint" id="dhint" style="margin:0 6px"></p></div>
+  <div class="acts"><button data-x="pdf">日記帳のPDFをつくる</button><button data-x="txt">テキストをつくる</button><button data-x="close">やめる</button></div>`,async x=>{
+  if(x==='close'){closeSheet();return}
+  const list=docPick(o);if(!list.length)return;
+  if(x==='pdf'){closeSheet();openBook(o,list)}
+  if(x==='txt')textSheet(o,list)});
+ const pane=$('#sheet .pane');
+ const upd=()=>{pane.querySelectorAll('[data-k]').forEach(el=>el.hidden=el.dataset.k!==o.kind);
+  const l=docPick(o),n=l.reduce((a,e)=>a+(e.photos||[]).length,0);
+  $('#dsum').textContent=l.length?`${new Set(l.map(e=>dkey(e.at))).size}日分・${l.length}件${o.photo?`・写真${n}枚`:''}`:'この範囲に記録はありません';
+  $('#dhint').textContent=o.photo&&n>200?'写真が多いため、時間がかかったり途中で止まったりすることがあります。月ごとに分けると安心です。':'';
+  pane.querySelectorAll('[data-x=pdf],[data-x=txt]').forEach(b=>b.disabled=!l.length);LS.set('doc',o)};
+ const ch=e=>{const el=e.target.closest('[data-o]');if(!el)return;o[el.dataset.o]=el.type==='checkbox'?el.checked:el.value.trim();upd()};
+ pane.addEventListener('input',ch);pane.addEventListener('change',ch);upd();
+}
+async function openBook(o,list){
+ const run=++bookRun,h=$('#book'),days=new Map();for(const e of list){const k=dkey(e.at);if(!days.has(k))days.set(k,[]);days.get(k).push(e)}
+ let html=o.cover?`<section class="cover"><h1>${esc(o.title||(o.tag?tagLabel(o.tag):'ひとひら日記'))}</h1><p>${esc(docSpan(o,list))}</p></section>`:'',pm='';
+ for(const [k,l] of days){const [y,m,d]=k.split('-').map(Number);
+  if(o.mon&&k.slice(0,7)!==pm)html+=`<section class="mon"><h2><small>${y}年</small>${m}月</h2></section>`;pm=k.slice(0,7);
+  const wx=l.find(e=>e.weather)?.weather,pl=o.place?[...new Set(l.map(e=>e.place?.name).filter(Boolean))]:[],tg=o.tags?uniqTags(l.flatMap(e=>e.tags||[])):[],body=pageBody(l,o.photo);
+  if(!body&&!pl.length&&!tg.length&&!wx)continue;
+  html+=`<section class="bday"><header class="pg-date"><span class="y">${y}年</span><b>${m}月${d}日</b><span class="w">${wdOf(k)}曜日</span>${wx?`<span class="wx">天気　${esc(wx.icon)} ${esc(wx.label)}</span>`:''}</header><div class="pg-body">${body}</div>${pl.length||tg.length?`<footer class="pg-foot">${pl.map(esc).join('、')}${pl.length&&tg.length?'　':''}${tg.map(t=>esc(tagLabel(t))).join('　')}</footer>`:''}</section>`}
+ h.innerHTML=`<div class="bk-bar"><button type="button" data-bk="close">戻る</button><span id="bkst" role="status">準備しています…</span><button type="button" class="go" data-bk="print" disabled>PDFにする</button></div><div class="bk-in ${o.lay==='run'?'run':'sep'}">${html}</div>`;
+ h.hidden=false;h.scrollTop=0;document.documentElement.classList.add('printing');docTitle0=docTitle0||document.title;document.title=docName(o,list);
+ // 写真は1枚ずつ用意する。枚数が多いときは少し縮めて、PDFが重くなりすぎないようにする
+ const im=[...h.querySelectorAll('img[data-pid]')];let lost=0;
+ for(let i=0;i<im.length;i++){
+  if(run!==bookRun)return;$('#bkst').textContent=`写真を準備しています… ${i+1}/${im.length}`;
+  try{const p=await get('photos',im[i].dataset.pid);if(!p?.blob)throw 0;const b=im.length>60?await shrink(p.blob,900):p.blob;if(run!==bookRun)return;
+   const u=URL.createObjectURL(b);bookURLs.push(u);im[i].src=u;await im[i].decode()}catch(e){lost++;im[i].remove()}}
+ try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,8000))])}catch(e){}
+ if(run!==bookRun)return;
+ $('#bkst').textContent=(lost?`写真${lost}枚は読み込めませんでした。`:'')+(isIOS?'印刷画面の共有ボタンから保存できます':'保存先で「PDFに保存」を選びます');
+ h.querySelector('.go').disabled=false;
+}
+function closeBook(){bookRun++;$('#book').hidden=true;$('#book').innerHTML='';bookURLs.forEach(u=>URL.revokeObjectURL(u));bookURLs=[];document.documentElement.classList.remove('printing');if(docTitle0)document.title=docTitle0;docTitle0=''}
+function printBook(){
+ let opened=false;const f=()=>{opened=true};addEventListener('beforeprint',f,{once:true});
+ try{window.print()}catch(e){}
+ setTimeout(()=>{removeEventListener('beforeprint',f);if(!opened&&!document.hidden&&!$('#book').hidden)$('#bkst').textContent='印刷画面が開かないときは、ブラウザで開いてお試しください'},2500);
+}
+function docText(o,list){
+ const days=new Map();for(const e of list){const k=dkey(e.at);if(!days.has(k))days.set(k,[]);days.get(k).push(e)}
+ const out=[`${o.title||(o.tag?tagLabel(o.tag):'ひとひら日記')}\n${docSpan(o,list)}`];
+ for(const [k,l] of days){const b=[];for(const e of l){const n=o.photo?(e.photos||[]).length:0,x=[e.text,n?`（写真${n}枚）`:''].filter(Boolean).join('\n');if(x)b.push(x)}
+  const f=[],wx=l.find(e=>e.weather)?.weather;if(wx)f.push('天気：'+wx.label);
+  if(o.place){const p=[...new Set(l.map(e=>e.place?.name).filter(Boolean))];if(p.length)f.push('場所：'+p.join('、'))}
+  if(o.tags){const t=uniqTags(l.flatMap(e=>e.tags||[]));if(t.length)f.push(t.map(tagLabel).join(' '))}
+  if(f.length)b.push(f.join('\n'));if(b.length)out.push(`■ ${ymdL(k)}（${wdOf(k)}）\n${b.join('\n\n')}`)}
+ return out.join('\n\n\n')+'\n';
+}
+function textSheet(o,list){
+ const t=docText(o,list),file=new File([t],docName(o,list)+'.txt',{type:'text/plain'});
+ let can=false;try{can=!!navigator.canShare?.({files:[file]})}catch(e){}
+ sheet(`<p class="sh-t">テキストができました（${[...t].length.toLocaleString()}文字）</p><div class="acts">${can?'<button data-x="share">共有して保存</button>':''}<button data-x="dl">ファイルに保存</button><button data-x="copy">文章をコピー</button><button data-x="close">閉じる</button></div>`,async x=>{
+  if(x==='close')closeSheet();
+  if(x==='share'){try{await navigator.share({files:[file]});closeSheet()}catch(e){if(e.name!=='AbortError')toast('共有できませんでした。「ファイルに保存」をお使いください')}}
+  if(x==='dl'){const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+  if(x==='copy'){try{await navigator.clipboard.writeText(t);toast('文章をコピーしました')}catch(e){toast('コピーできませんでした')}}
+ });
+}
 
 /* ---- メニュー（共有・編集・削除） ---- */
 function entryLines(e){const l=[];if(e.text)l.push(e.text);if(e.tags?.length)l.push(e.tags.map(tagLabel).join(' '));const m=[];if(e.weather)m.push(wxText(e.weather));if(e.place)m.push('📍'+(e.place.name||''));if(m.length)l.push(m.join('　'));return l}
@@ -888,6 +1033,8 @@ document.addEventListener('click',e=>{
  const dm=e.target.closest('.dmore');if(dm){dayActions(dm.dataset.day);return}
  const m=e.target.closest('.ent .more');if(m){actions(m.closest('.ent').dataset.id);return}
  const dl=e.target.closest('[data-page]');if(dl){openPage(dl.dataset.page);return}
+ const bb=e.target.closest('[data-bk]');if(bb){bb.dataset.bk==='print'?printBook():closeBook();return}
+ if(e.target.closest('#docOpen')){openDoc();return}
  const pg=e.target.closest('[data-pg]');if(pg){const a=pg.dataset.pg;if(a==='close')closePage();else pageStep(a==='next'?1:-1);return}
  const im=e.target.closest('.ph img,.pph img');if(im&&im.src){$('#viewer img').src=im.src;$('#viewer').hidden=false;return}
  if(e.target.closest('#viewer')){$('#viewer').hidden=true;return}
@@ -914,6 +1061,7 @@ document.addEventListener('touchstart',e=>{const t=e.touches[0];swOK=e.touches.l
 document.addEventListener('touchend',e=>{if(!swOK)return;swOK=false;const t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;
  if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.6||Date.now()-tt0>800)return;
  if(!$('#viewer').hidden||!$('#tagsheet').hidden||!$('#sheet').hidden||!$('#lock').hidden)return;
+ if(!$('#book').hidden)return;
  if(!$('#page').hidden){pageStep(dx<0?1:-1);return}
  const i=ORDER.indexOf(view)+(dx<0?1:-1);if(i>=0&&i<ORDER.length)setView(ORDER[i],dx<0?1:-1)},{passive:true});
 $('#prevM').onclick=()=>{calM--;if(calM<0){calM=11;calY--}renderCal()};
@@ -931,7 +1079,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;i
 let hiddenAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&LS.get('lock',null)&&Date.now()-hiddenAt>60000)showLock()});
 document.addEventListener('toggle',e=>{if(e.target.matches?.('details.otd'))LS.set('otdOpen',e.target.open)},true);
-document.addEventListener('keydown',e=>{if(!$('#page').hidden&&$('#viewer').hidden){if(e.key==='ArrowLeft')pageStep(-1);if(e.key==='ArrowRight')pageStep(1)}if(e.key==='Escape'){if(!$('#viewer').hidden)$('#viewer').hidden=true;else if(!$('#page').hidden)closePage();else if(!$('#sheet').hidden)closeSheet()}});
+document.addEventListener('keydown',e=>{if(!$('#page').hidden&&$('#viewer').hidden){if(e.key==='ArrowLeft')pageStep(-1);if(e.key==='ArrowRight')pageStep(1)}if(e.key==='Escape'){if(!$('#viewer').hidden)$('#viewer').hidden=true;else if(!$('#book').hidden)closeBook();else if(!$('#page').hidden)closePage();else if(!$('#sheet').hidden)closeSheet()}});
 
 /* ---- 起動 ---- */
 (async()=>{
